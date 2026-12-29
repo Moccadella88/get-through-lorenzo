@@ -73,15 +73,15 @@ gate:{musik:0,walk:[40,930,342,388],
   {id:'kaugummi',n:'Rosa Klumpen',if:S=>!S.f.gummi,r:[246,294,36,32],at:[262,348],d:'look',look:'Ein Kaugummi unter dem Sitz. Vermutlich älter als die Regierung.',use:'Kauen? Ich habe Standards. Niedrige, aber ich habe sie.',
    async take(){F().gummi=1;give('kaugummi');await D(`ich: Ich nehme ihn. Hier gilt schließlich: Bitte nichts zurücklassen.`)}},
   {id:'sitze',n:'Wartesitze',r:[192,240,196,60],at:[300,348],d:'look',look:'Ergonomisch geformt. Für ein Wesen mit drei Hüften. Unter einem Sitz klebt etwas Rosafarbenes.',use:'Ich habe elf Stunden gesessen. Mein Hintern hat gekündigt.'},
-  {a:'schlaefer',at:[490,350],dir:-1,d:'look',look:S=>S.f.stiftweg?'Er kaut im Schlaf auf der Salzstange. Ich habe ein gutes Werk getan.':'Er schläft tief und fest. In der Hand hält er einen Kugelschreiber. Fest umklammert, wie einen Traum.',
+  {a:'schlaefer',n:S=>S.f.stiftweg?'Schlafender Mann':'Schlafender Mann mit Kugelschreiber',at:[490,350],dir:-1,d:'look',look:S=>S.f.stiftweg?'Er kaut im Schlaf auf der Salzstange. Ich habe ein gutes Werk getan.':'Er schläft tief und fest. Und in der Hand hält er einen KUGELSCHREIBER! Den könnte ich gut gebrauchen. Vielleicht tauscht er ihn gegen etwas, das genauso lang und dünn ist.',
    talk:()=>D(`ich: Hallo? Wissen Sie, wo es zur Passkontrolle geht?
     schlaefer: Chrrr ... nein, Mama ... ich will nicht ins Kreuzfahrtschiff ...
-    ich: Ich lasse ihn. Er hat eigene Probleme.`),
+    ich: Er hat eigene Probleme. Aber er hat auch einen KUGELSCHREIBER in der Hand.`),
    take:()=>F().stiftweg?D(`ich: Ich nehme keine fremden Passagiere mit. Das war Seite 6 im Formular.`):D(`ich: Ganz vorsichtig den Kugelschreiber ...
     schlaefer: MEINER! ... chrrr ...
-    ich: Seine Hand will etwas Längliches festhalten. Wenn ich ihm etwas zum Tausch geben könnte ...`),
+    ich: Seine Hand will etwas Längliches festhalten. Ich muss ihm etwas zum Tausch geben. Etwas Dünnes, Langes ... und am besten KNUSPRIGES.`),
    use:S=>RAEUME.gate.hs.find(h=>h.a).take(S),
-   items:{salzstange:async()=>{await D(`ich: Eins ... zwei ... drei ...`);sfx('plopp');drop('salzstange');give('stift');F().stiftweg=1;await D(`schlaefer: Mmmh ... knusprig ... chrrr ...
+   items:{salzstange:async()=>{await D(`ich: Eins ... zwei ... drei ...`);sfx('plopp');drop('salzstange');give('stift');F().stiftweg=1;Spiel.neu('schlaefer');await D(`schlaefer: Mmmh ... knusprig ... chrrr ...
     ich: Kugelschreiber gegen Salzstange. So habe ich mir Archäologie immer vorgestellt.`)}}},
   {id:'putz',n:'Putzwagen',r:[592,196,106,140],at:[720,352],dir:-1,d:'look',look:'Ein Putzwagen mit einem haarigen alten Wischmopp. Er hat mehr Haare als mein Onkel. Und mehr Charme.',talk:'Der Mopp hört wenigstens zu.',
    use:'Ich putze nicht. Ich bin Gast in diesem Land.',
@@ -103,7 +103,7 @@ kontrolle:{musik:0,walk:[40,700,344,388],
   {id:'zurueck',n:'Zurück zum Gate',r:[26,90,90,210],at:[75,345],dir:-1,d:'use',exit:1,use:()=>go('gate',866,346,-1)},
   {id:'formulare',n:'Formularständer',r:[216,96,108,156],at:[270,348],d:'look',look:'Formulare, alphabetisch sortiert nach Verzweiflung.',use:S=>RAEUME.kontrolle.hs[1].take(S),
    async take(){if(has('formular')||has('formularvoll'))return D(`ich: Ein Formular reicht. Zwei davon gelten als Familie.`);give('formular');await D(`ich: Einreiseformular 11-B. Vierzehn Seiten.
-    ich: Jetzt brauche ich nur noch etwas zum Schreiben.`)}},
+    ich: Jetzt brauche ich nur noch etwas zum Schreiben. Der schlafende Mann im Gate hatte doch einen KUGELSCHREIBER in der Hand!`)}},
   {id:'plakette',n:'Überwachungskamera',r:[640,110,74,50],at:[680,350],d:'look',look:'Sie folgt mir. Endlich interessiert sich mal jemand für mich.',talk:'Hallo Mama!'},
   {id:'kettenstift',n:'Angeketteter Stift',r:[424,186,48,60],at:[430,350],dir:1,d:'look',look:'Ein Stift an einer Kette. Was er wohl verbrochen hat?',take:'Angekettet. Der hat hier lebenslänglich.',
    use:'Die Kette ist genau vier Zentimeter zu kurz, um irgendetwas zu unterschreiben. Das ist Ingenieurskunst.',items:{formular:'Die Kette reicht nicht bis zum Papier. Das haben Profis gebaut.'}},
@@ -1146,7 +1146,7 @@ function tipp(S){if(S.ch>25)return tippRG(S);if(S.ch>16)return tippHZ(S);if(S.ch
    return ['Einen Vokuhila basteln','Benutze den Kaugummi mit der Mopp-Franse.']}
   if(h('formularvoll'))return ['Den Stempel bekommen','Gib Frau Stempel das ausgefüllte Formular.'];
   if(!h('formular'))return ['Ein Formular besorgen','Der Formularständer steht links in der Passkontrolle.'];
-  if(!h('stift'))return ['Einen Stift finden','Der schlafende Passagier im Gate hält einen fest. Gib ihm dafür die Salzstange in die Hand.'];
+  if(!h('stift'))return ['Einen Stift finden','Der schlafende Mann im Gate hält einen Kugelschreiber in der Hand. Gib ihm dafür die Salzstange.'];
   return ['Das Formular ausfüllen','Benutze den Kugelschreiber mit dem Formular.'];
  case 2: if(!f.egon){
    if(h('keks'))return ['Kalle zum Reden bringen','Gib Kalle seinen Keks zurück.'];
