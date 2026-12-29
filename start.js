@@ -9,6 +9,6 @@ document.querySelector('#titelbild').innerHTML=`<svg viewBox="0 0 960 600" prese
  +`<g transform="translate(566 562) scale(1.12)">${dummy({...FIGUREN.lorenzo,id:'lorenzo'})}</g><g transform="translate(446 566) scale(1.18)">${dummy({...FIGUREN.chris,id:'chris'})}</g><g transform="translate(300 562) scale(1.2)">${dummy({...FIGUREN.griesgram,id:'griesgram'})}</g>`+P('M0 600V520l40-8 10 20h70l14 68zM960 600V500q-60 0-80 44l-60 12-10 44z',N)+'</svg>';
 document.querySelector('#titelbild .peruecke')?.remove();
 /* Welche Fassung läuft hier? Auf GitHub Pages die Spielversion, sonst die Demo. */
-const NUMMER='4.0',live=/\.github\.io$/.test(location.hostname),ver=document.querySelector('#version');
+const NUMMER='5.0',live=/\.github\.io$/.test(location.hostname),ver=document.querySelector('#version');
 ver.innerHTML='<span></span> '+NUMMER;ver.firstChild.dataset.de=live?'Spielversion':'Demoversion';
 Spiel.init();

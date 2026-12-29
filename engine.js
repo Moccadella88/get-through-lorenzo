@@ -131,8 +131,8 @@ function ui(keep){document.body.classList.toggle('szene',busy&&!wahl);document.b
  if(!keep)satz.textContent=busy?'':item?satzText(null):verb?tr(VERBEN.find(v=>v[0]===verb)[1])+' ...':SATZ[sprache].ziel(tr(tipp(S)[0]))}
 function marken(){const m=$('#marken');if(!m)return;m.replaceChildren();if(!zeigen||!S||titel)return;
  for(const h of spots()){const[x,y,w,g]=rect(h),e=document.createElement('span');e.textContent=nm(h);e.style.left=(x+w/2)*scale+'px';e.style.top=Math.max(26,Math.min(H-20,y+g/2))*scale+'px';m.append(e)}}
-function schwips(n){const da=S?.scene==='kneipe'||S?.ch===22;view.style.setProperty('--sw',da?n*(S.ch===22?.2:.45)+'deg':'0deg');view.classList.toggle('schwankt',da&&n>1)}
-function tanz(l,an){for(const id of l){const e=acts[id]?.el;e?.classList.toggle('tanzt',an==1);e?.classList.toggle('walzer',an==2)}}
+function schwips(n){const da=S?.scene==='kneipe'||[22,26,29].includes(S?.ch)||S?.scene==='clubhaus';view.style.setProperty('--sw',da?n*(S.ch>7?.2:.45)+'deg':'0deg');view.classList.toggle('schwankt',da&&n>1)}
+function tanz(l,an){for(const id of l){const e=acts[id]?.el;e?.classList.toggle('tanzt',an==1);e?.classList.toggle('walzer',an==2);e?.classList.toggle('faellt',an==3);e?.classList.toggle('schunkelt',an==4)}}
 function neu(id){const e=acts[id]?.el;if(e){e.querySelector('.dreh').innerHTML=bild(id);farbenEintragen()}}
 const wackel=id=>{const e=acts[id]?.el;e?.classList.add('wackelt');setTimeout(()=>e?.classList.remove('wackelt'),600)};
 function dialog(id,auf){for(const d of['#menue','#hilfe','#keinvoll'])$(d).hidden=true;if(id)$(id).hidden=!auf}
@@ -201,7 +201,8 @@ const LIEDER=[
  {bpm:116,a:[[53,1],[56,0],[51,0],[48,0]],m:[65,65,0,68,0,65,0,0,72,0,68,0,65,0,63,0,67,67,0,70,0,67,0,0,64,0,67,0,72,0,0,0]},
  {bpm:150,drei:1,a:[[48,0],[45,1],[53,0],[55,0]],m:[76,0,0,79,0,0,84,0,83,81,0,0,76,0,0,0,77,0,0,81,0,0,84,0,83,0,79,74,0,0,0,0]},
  {bpm:178,a:[[57,1],[50,1],[52,0],[57,1]],m:[69,0,72,76,0,72,0,76,77,0,74,0,69,0,74,0,76,0,71,68,0,71,0,76,81,0,76,0,72,0,69,0]},
- {bpm:92,a:[[55,0],[60,0],[62,0],[55,0]],m:[67,0,71,0,74,0,71,0,76,0,74,0,72,0,0,0,74,0,72,0,69,0,66,0,67,0,0,0,71,0,74,0]}];
+ {bpm:92,a:[[55,0],[60,0],[62,0],[55,0]],m:[67,0,71,0,74,0,71,0,76,0,74,0,72,0,0,0,74,0,72,0,69,0,66,0,67,0,0,0,71,0,74,0]},
+ {bpm:168,a:[[45,1],[45,1],[52,0],[45,1]],m:[57,0,60,64,0,60,57,0,0,0,64,0,62,60,57,0,59,0,56,52,0,56,59,0,62,0,59,0,57,0,0,0]}];
 function musik(n){mus=n??0}
 function spiel(){if(!ac||ac.state!=='running')return;if(naechst<ac.currentTime-.3)naechst=ac.currentTime+.05;
  while(naechst<ac.currentTime+.18){const L=LIEDER[mus],s=schritt%32,d=60/L.bpm/2,k=L.a[s>>3],t=naechst,b=L.drei?schritt%6:s%8;
