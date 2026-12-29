@@ -20,7 +20,7 @@ function mk(id,x,y,dir){const el=document.createElementNS('http://www.w3.org/200
  const a={id,x,y,dir:dir||1,el};layer.append(el);acts[id]=a;pos(a);haarZeigen();return a}
 function pos(a){a.el.setAttribute('transform',`translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`);a.el.querySelector('.dreh').setAttribute('transform',`scale(${a.dir} 1)`);a.el.dataset.y=a.y}
 function sort(){const k=[...layer.children];const s=k.slice().sort((a,b)=>a.dataset.y-b.dataset.y);if(s.some((e,i)=>e!==k[i]))layer.append(...s)}
-function haarZeigen(){farbenEintragen();const b=acts.lorenzo?.el.querySelector('.peruecke');if(b)b.style.display=(S.ch==1?S.f.haaran:S.ch<7&&!S.f.ohnehaar)?'':'none'}
+function haarZeigen(){document.querySelectorAll('.opawein').forEach(e=>e.style.display=S.f.wein?'none':'');farbenEintragen();const b=acts.lorenzo?.el.querySelector('.peruecke');if(b)b.style.display=S.ch>7?'none':(S.ch==1?S.f.haaran:S.ch<7&&!S.f.ohnehaar)?'':'none'}
 const me=()=>acts[S.ctrl];
 function redraw(){bgEl.innerHTML=KULISSE[S.scene](S);layer.querySelectorAll('.deko').forEach(e=>e.remove());
  for(const d of DEKO[S.scene]?.(S)||[]){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','deko');g.dataset.y=d.y;g.innerHTML=d.s;layer.append(g)}
@@ -103,7 +103,7 @@ const SATZ={de:{geh:z=>`Gehe: ${z}`,look:z=>`Schau ${z} an`,talk:z=>`Rede mit ${
  en:{geh:z=>`Go: ${z}`,look:z=>`Look at ${z}`,talk:z=>`Talk to ${z}`,take:z=>`Pick up ${z}`,use:z=>`Use ${z}`,open:z=>`Open ${z}`,give:()=>'Give ...',mit:(a,b)=>`Use ${a} with ${b}`,an:(a,b)=>`Give ${a} to ${b}`,ziel:z=>`Goal: ${z}`,hoert:z=>`${z}: listening to me. That's more than I'm used to.`}};
 const spots=()=>raum().hs.filter(h=>(!h.if||h.if(S))&&rect(h));
 function treffer(x,y){let best=null,bs=1e9;for(const h of spots()){const[a,b,w,g]=rect(h),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-g),d=Math.hypot(dx,dy);if(d>12/Math.min(1,scale))continue;const s=h.a==='lorenzo'&&S.f.duo&&verb!=='talk'&&verb!=='look'&&!(item&&h.items?.[item])?1e8+d:d*1e4+w*g*(h.a?.4:1)+(h.a?(350-acts[h.a].y)*30:0);if(s<bs){bs=s;best=h}}
- if(item||verb==='look'){const a=me(),d=Math.abs(x-a.x)<34&&y>a.y-205&&y<a.y+4;if(d&&(!best||bs>14000*.45))return{ich:1,n:'sich selbst'}}
+ if(item||verb==='look'){const a=me(),d=Math.abs(x-a.x)<34&&y>a.y-205&&y<a.y+4;if(d&&!(item&&best?.items?.[item])&&(!best||bs>14000*.45))return{ich:1,n:'sich selbst'}}
  return best}
 function tun(h){const v=verb,it=item;verb=null;item=null;
  if(h.ich){ui();return script(()=>it?antwort(SELBST[it]||floskel('item')):antwort(S.ctrl==='lorenzo'?'Lorenzo. Weltbürger, Lebemann, Handgepäck.':'Chris. Mitte dreißig, seit einer ganzen Weile.'))}
@@ -175,7 +175,7 @@ function kapitelListe(ziel){$(ziel).replaceChildren(...STORYS.flatMap((s,n)=>{co
  return[h,...KAPITEL.slice(s.von-1,s.bis).map((k,i)=>{const b=document.createElement('button');b.dataset.kap=s.von+i;b.innerHTML=`<b>${i+1}</b>`;b.append(tr(k.t));b.onclick=()=>starte(()=>kapitel(s.von+i));return b})]}))}
 function starte(fn){dialog();titel=false;$('#titel').hidden=true;$('#abspann').hidden=true;run++;busy=false;wahl=null;fast=false;$('#wahl').replaceChildren();$('#karte').hidden=true;talkEl.hidden=true;verb=item=null;tonAn();layout();script(fn)}
 function zeigTitel(){run++;busy=false;wahl=null;fast=false;talkEl.hidden=true;$('#karte').hidden=true;$('#abspann').hidden=true;titel=true;$('#titel').hidden=false;$('#weiter').hidden=!load();$('#kap').hidden=true;musik(0)}
-$('#neu').onclick=()=>starte(()=>kapitel(1));
+$('#neu').onclick=()=>starte(()=>kapitel(STORYS[0].von));
 $('#weiter').onclick=()=>{const s=load();if(!s)return;starte(()=>{Object.values(acts).forEach(a=>a.el.remove());acts={};if(s.v!==2){S=s;return kapitel(s.ch)}S=s;return go(S.scene,S.pos.x,S.pos.y,S.pos.dir)})};
 $('#kapbtn').onclick=()=>{$('#kap').hidden=!$('#kap').hidden;kapitelListe('#kap')};
 async function abspann(){await wait(900);$('#abspann').hidden=false;musik(0);S=JSON.parse(JSON.stringify({v:2,ch:7,...KAPITEL[6].s}));save();await new Promise(()=>{})}

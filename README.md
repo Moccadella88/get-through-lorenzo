@@ -14,6 +14,8 @@ Live schalten heißt: `demo` in `main` übernehmen. GitHub Pages liefert `main` 
 ## Aufbau
 
 - `geschichte.js`: Storys (`STORYS`), Kapitel, Räume, Rätsel, Dialoge, Tipps
+- `zusammen.js`: Story „Chris & Lorenzo leben zusammen“ (intern Kapitel 8 bis 16)
+- `zusammenbild.js`: Figuren, Gegenstände und Schauplätze dieser Story
 - `sprache.js`: englische Fassung, der deutsche Satz ist der Schlüssel
 - `figuren.js`: Figuren und Gegenstände (eigene Bilder über `bild`)
 - `zeichnung.js`: Zeichnung der Köpfe und Körper
@@ -24,7 +26,7 @@ Live schalten heißt: `demo` in `main` übernehmen. GitHub Pages liefert `main` 
 
 ```
 npx http-server -p 8123
-node tests/durchspielen.cjs desktop de     # oder: hoch | quer, de | en, optional Kapitel 1-7
+node tests/durchspielen.cjs desktop de     # oder: hoch | quer, de | en, optional Kapitel 1-7 (Flughafen) oder 8-16 (WG)
 ```
 
 Der Test braucht `playwright`.

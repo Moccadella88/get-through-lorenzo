@@ -16,7 +16,7 @@ const KAPITEL=[
  {t:'Viel Bier',s:{scene:'kneipe',ctrl:'chris',inv:['quittung'],pos:{x:200,y:362,dir:1},f:{duo:1}}}
 ];
 /* Eine Story bündelt mehrere Kapitel (von, bis). Neue Storys hier anhängen. */
-const STORYS=[{t:'Chris & Lorenzo leben zusammen'},{t:'Lorenzo am Flughafen',von:1,bis:7}];
+const STORYS=[{t:'Chris & Lorenzo leben zusammen',von:8,bis:16},{t:'Lorenzo am Flughafen',von:1,bis:7}];
 const ch=n=>Spiel.kapitel(n);
 
 /* ---------- Kombinationen im Inventar ---------- */
@@ -1116,7 +1116,7 @@ kneipe:{musik:4,walk:[60,920,350,392],
 };
 
 /* ---------- Ziel und Tipps je Spielstand ---------- */
-function tipp(S){const f=S.f,h=i=>S.inv.includes(i);
+function tipp(S){if(S.ch>7)return tippWG(S);const f=S.f,h=i=>S.inv.includes(i);
  switch(S.ch){
  case 1: if(f.gestempelt){
    if(!f.roentgen)return ['Durch den Zoll kommen',h('guertel')?'Benutze den Gürtel mit dem Röntgengerät.':'Frag Zöllner Zettel, warum der Detektor gepiept hat.'];
