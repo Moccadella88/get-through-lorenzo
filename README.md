@@ -1,4 +1,4 @@
-# Get through: the life of Lorenzo
+# Getting through the life of
 
 Point-and-Click-Adventure für Browser und Handy, auf Deutsch und Englisch. Reines HTML, CSS und JavaScript, ohne Build-Schritt.
 
@@ -13,7 +13,7 @@ Live schalten heißt: `demo` in `main` übernehmen. GitHub Pages liefert `main` 
 
 ## Aufbau
 
-- `geschichte.js`: Räume, Rätsel, Dialoge, Tipps
+- `geschichte.js`: Storys (`STORYS`), Kapitel, Räume, Rätsel, Dialoge, Tipps
 - `sprache.js`: englische Fassung, der deutsche Satz ist der Schlüssel
 - `figuren.js`: Figuren und Gegenstände (eigene Bilder über `bild`)
 - `zeichnung.js`: Zeichnung der Köpfe und Körper

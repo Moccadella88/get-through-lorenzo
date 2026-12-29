@@ -74,7 +74,8 @@ async function say(id,text,namen={}){id=id==='ich'?S.ctrl:id;const o=FIGUREN[id]
 async function D(t,namen){for(const z of t.split('\n')){const m=z.trim().match(/^(\w+):\s*(.+)$/);if(m)await say(m[1],m[2],namen)}}
 function choose(o){fast=false;const l=o.map((x,i)=>Array.isArray(x)?x:[x,i]);
  return guard(new Promise(res=>{wahl=true;ui();const w=$('#wahl');w.replaceChildren(...l.map(([t,v])=>{const b=document.createElement('button');b.textContent=tr(t);b.dataset.de=t;b.dataset.v=v;b.onclick=async()=>{wahl=null;w.replaceChildren();ui();const r=run;if(!/^\d{4}$/.test(t)&&!t.startsWith('"'))await say('ich',t);if(r===run)res(v)};return b}));w.scrollTop=0}))}
-async function card(n,text){const k=$('#karte');k.replaceChildren();const h=document.createElement('h2');if(n){const p=document.createElement('p');p.textContent=`${tr('Kapitel')} ${n}`;k.append(p);h.textContent=tr(KAPITEL[n-1].t)}else h.textContent=tr(text);k.append(h);
+const storyVon=n=>STORYS.find(s=>s.von&&n>=s.von&&n<=s.bis);
+async function card(n,text){const k=$('#karte');k.replaceChildren();const h=document.createElement('h2');if(n){const p=document.createElement('p');p.textContent=`${tr(storyVon(n).t)} · ${tr('Kapitel')} ${n-storyVon(n).von+1}`;k.append(p);h.textContent=tr(KAPITEL[n-1].t)}else h.textContent=tr(text);k.append(h);
  k.hidden=false;const r=run;await Promise.race([sleep(fast?0:2300),new Promise(z=>skipSay=z)]);skipSay=null;if(r===run)k.hidden=true;await guard(Promise.resolve())}
 
 /* ---------- Ablauf ---------- */
@@ -85,7 +86,7 @@ async function go(scene,x,y,dir=1){$('#blende').classList.add('zu');await wait(2
  $('#blende').classList.remove('zu');await wait(260);await raum().enter?.()}
 async function kapitel(n){const alt=S?.inv||[],k=JSON.parse(JSON.stringify(KAPITEL[n-1].s));
  if(n==4&&alt.includes('duftausweis')&&S.ch==3)k.inv=['duftausweis','karte'];
- Object.values(acts).forEach(a=>a.el.remove());acts={};S={ch:n,...k};save();await go(S.scene,S.pos.x,S.pos.y,S.pos.dir)}
+ Object.values(acts).forEach(a=>a.el.remove());acts={};S={v:2,ch:n,...k};save();await go(S.scene,S.pos.x,S.pos.y,S.pos.dir)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));const m=Math.max(S.ch,+localStorage.getItem(KEY+'k')||1);localStorage.setItem(KEY+'k',m)}catch{}};
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&RAEUME[s.scene]&&s.f?s:null}catch{return null}};
 const give=i=>{if(!S.inv.includes(i))S.inv.push(i);sfx('ding');ui()};
@@ -101,7 +102,7 @@ const dn=i=>tr(DINGE[i].n);
 const SATZ={de:{geh:z=>`Gehe: ${z}`,look:z=>`Schau ${z} an`,talk:z=>`Rede mit ${z}`,take:z=>`Nimm ${z}`,use:z=>`Benutze ${z}`,open:z=>`Öffne ${z}`,give:()=>'Gib ...',mit:(a,b)=>`Benutze ${a} mit ${b}`,an:(a,b)=>`Gib ${a} an ${b}`,ziel:z=>`Ziel: ${z}`,hoert:z=>`${z} hört mir zu. Das ist mehr, als ich gewohnt bin.`},
  en:{geh:z=>`Go: ${z}`,look:z=>`Look at ${z}`,talk:z=>`Talk to ${z}`,take:z=>`Pick up ${z}`,use:z=>`Use ${z}`,open:z=>`Open ${z}`,give:()=>'Give ...',mit:(a,b)=>`Use ${a} with ${b}`,an:(a,b)=>`Give ${a} to ${b}`,ziel:z=>`Goal: ${z}`,hoert:z=>`${z}: listening to me. That's more than I'm used to.`}};
 const spots=()=>raum().hs.filter(h=>(!h.if||h.if(S))&&rect(h));
-function treffer(x,y){let best=null,bs=1e9;for(const h of spots()){const[a,b,w,g]=rect(h),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-g),d=Math.hypot(dx,dy);if(d>12/Math.min(1,scale))continue;const s=d*1e4+w*g*(h.a?.4:1);if(s<bs){bs=s;best=h}}
+function treffer(x,y){let best=null,bs=1e9;for(const h of spots()){const[a,b,w,g]=rect(h),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-g),d=Math.hypot(dx,dy);if(d>12/Math.min(1,scale))continue;const s=h.a==='lorenzo'&&S.f.duo&&verb!=='talk'&&verb!=='look'&&!(item&&h.items?.[item])?1e8+d:d*1e4+w*g*(h.a?.4:1)+(h.a?(350-acts[h.a].y)*30:0);if(s<bs){bs=s;best=h}}
  if(item||verb==='look'){const a=me(),d=Math.abs(x-a.x)<34&&y>a.y-205&&y<a.y+4;if(d&&(!best||bs>14000*.45))return{ich:1,n:'sich selbst'}}
  return best}
 function tun(h){const v=verb,it=item;verb=null;item=null;
@@ -170,13 +171,14 @@ document.querySelectorAll('.vb').forEach(b=>b.onclick=vollbild);
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{document.body.classList.toggle('voll',!!voll());layout()});
 
 /* ---------- Titel ---------- */
-function kapitelListe(ziel){$(ziel).replaceChildren(...KAPITEL.map((k,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${i+1}</b>`;b.append(tr(k.t));b.onclick=()=>starte(()=>kapitel(i+1));return b}))}
+function kapitelListe(ziel){$(ziel).replaceChildren(...STORYS.flatMap((s,n)=>{const h=document.createElement('h4');h.append(tr(s.t));if(!s.von){const e=document.createElement('em');e.append(tr('Bald'));h.append(e);h.className='bald';return[h]}
+ return[h,...KAPITEL.slice(s.von-1,s.bis).map((k,i)=>{const b=document.createElement('button');b.dataset.kap=s.von+i;b.innerHTML=`<b>${i+1}</b>`;b.append(tr(k.t));b.onclick=()=>starte(()=>kapitel(s.von+i));return b})]}))}
 function starte(fn){dialog();titel=false;$('#titel').hidden=true;$('#abspann').hidden=true;run++;busy=false;wahl=null;fast=false;$('#wahl').replaceChildren();$('#karte').hidden=true;talkEl.hidden=true;verb=item=null;tonAn();layout();script(fn)}
 function zeigTitel(){run++;busy=false;wahl=null;fast=false;talkEl.hidden=true;$('#karte').hidden=true;$('#abspann').hidden=true;titel=true;$('#titel').hidden=false;$('#weiter').hidden=!load();$('#kap').hidden=true;musik(0)}
 $('#neu').onclick=()=>starte(()=>kapitel(1));
-$('#weiter').onclick=()=>{const s=load();if(!s)return;starte(()=>{Object.values(acts).forEach(a=>a.el.remove());acts={};S=s;return go(S.scene,S.pos.x,S.pos.y,S.pos.dir)})};
+$('#weiter').onclick=()=>{const s=load();if(!s)return;starte(()=>{Object.values(acts).forEach(a=>a.el.remove());acts={};if(s.v!==2){S=s;return kapitel(s.ch)}S=s;return go(S.scene,S.pos.x,S.pos.y,S.pos.dir)})};
 $('#kapbtn').onclick=()=>{$('#kap').hidden=!$('#kap').hidden;kapitelListe('#kap')};
-async function abspann(){await wait(900);$('#abspann').hidden=false;musik(0);S=JSON.parse(JSON.stringify({ch:7,...KAPITEL[6].s}));save();await new Promise(()=>{})}
+async function abspann(){await wait(900);$('#abspann').hidden=false;musik(0);S=JSON.parse(JSON.stringify({v:2,ch:7,...KAPITEL[6].s}));save();await new Promise(()=>{})}
 $('#nochmal').onclick=zeigTitel;
 
 /* ---------- Ton ---------- */
@@ -204,7 +206,7 @@ function spiel(){if(!ac||ac.state!=='running')return;if(naechst<ac.currentTime-.
 function sfx(n){if(!ac||!laut||fast)return;const t=ac.currentTime+.01,q=(l,ty='square',v=.08)=>l.forEach(([n,o,d,e])=>ton(n,t+o,d,ty,v,e));
  ({ding:()=>q([[84,0,.09],[91,.08,.2]],'triangle',.16),plopp:()=>q([[55,0,.12,79]],'sine',.3),stempel:()=>q([[36,0,.18,24],[40,.02,.1,28]],'triangle',.6),alarm:()=>q([[81,0,.16],[76,.18,.16],[81,.36,.16],[76,.54,.16]]),
  tasten:()=>q([[79,0,.08],[83,.13,.08],[76,.26,.08],[86,.39,.08]],'sine',.18),ring:()=>q([[88,0,.3],[84,.05,.3]],'sine',.15),kasse:()=>q([[88,0,.06],[93,.07,.06],[100,.14,.35]],'triangle',.18),zug:()=>q([[69,0,.7],[73,0,.7],[45,.5,1.6,57]],'sawtooth',.05),
- gong:()=>q([[79,0,.6],[75,.25,.6],[72,.5,.9]],'sine',.25),schluck:()=>q([[50,0,.1,60],[52,.16,.1,62]],'sine',.3),treffer:()=>q([[72,0,.07],[79,.07,.07],[84,.14,.2]]),prost:()=>q([[96,0,.5],[103,.03,.6]],'triangle',.2),auto:()=>q([[33,0,1.6,45]],'sawtooth',.09)})[n]?.()}
+ quietsch:()=>q([[86,0,.12,98],[98,.14,.14,84]],'sine',.22),gong:()=>q([[79,0,.6],[75,.25,.6],[72,.5,.9]],'sine',.25),schluck:()=>q([[50,0,.1,60],[52,.16,.1,62]],'sine',.3),treffer:()=>q([[72,0,.07],[79,.07,.07],[84,.14,.2]]),prost:()=>q([[96,0,.5],[103,.03,.6]],'triangle',.2),auto:()=>q([[33,0,1.6,45]],'sawtooth',.09)})[n]?.()}
 
 function init(){$('#b-tipp').hidden=false;setzeSprache(sprache);farbenEintragen();layout();addEventListener('resize',layout);new ResizeObserver(layout).observe(document.documentElement);zeigTitel()}
 return{get S(){return S},get mus(){return mus},D,say,walk,face,put,remove,wait,choose,give,drop,go,card,redraw,sfx,has,kapitel,wackel,schwips,musik,abspann,init,
