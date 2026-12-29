@@ -1,4 +1,4 @@
-/* STORY "Chris & Lorenzo leben zusammen": Kapitel 8 bis 16 (im Menü 1 bis 9), spielt vor dem Flughafen.
+/* STORY "Chris & Lorenzo leben zusammen": Kapitel 8 bis 16 (im Menü 1 bis 9), spielt nach dem Rugbytraining und vor der Hochzeit.
    Aufbau wie in geschichte.js. wenn(n, [...]) zeigt Hotspots nur in Kapitel n. */
 const wenn=(n,l)=>l.map(h=>({...h,if:h.if?S=>S.ch===n&&!!h.if(S):S=>S.ch===n}));
 const WG=(n,t,scene,ctrl,inv,x,y,dir,f={})=>({t,s:{scene,ctrl,inv,pos:{x,y,dir},f}});
@@ -25,6 +25,7 @@ haustuer:{musik:2,walk:[60,900,346,390],
  async enter(){const f=F(),c=S_().ch;
   if(c==8&&!f.i1){f.i1=1;await card(8);await D(`lorenzo: Da wären wir. Mein neues Zuhause!
     lorenzo: Ich habe nur das Nötigste dabei. Und das Unnötigste. Vor allem das Unnötigste.
+    lorenzo: Corinna wohnt jetzt woanders. Chris sagt, es lag NICHT an mir. Er hat es dreimal gesagt.
     krause: Sperrmüll ist erst am Donnerstag!
     lorenzo: Das ist kein Sperrmüll. Das ist mein LEBEN!
     krause: Donnerstag.`)}
@@ -54,7 +55,7 @@ haustuer:{musik:2,walk:[60,900,346,390],
    {a:'krause',at:[620,358],dir:1,d:'talk',look:'Herr Krause, der Nachbar von unten. Er wohnt eigentlich am Fenster.',items:{regenschirm:()=>D(`krause: Es regnet nicht. Das habe ich heute schon dreimal notiert.`)},
     async talk(){for(;;){const a=await choose([['Ich ziehe hier ein!',0],['Können Sie mir beim Tragen helfen?',1],['Ist das hier eine ruhige Gegend?',2],['Schönen Tag noch!',3]]);
      if(a==0)await D(`krause: Zu Chris? Der ist ordentlich. Der grüßt. Was sagt er denn dazu?
-       lorenzo: Er hat gesagt: "Von mir aus, für ein paar Wochen."
+       lorenzo: Er hat gesagt: "Von mir aus, für ein paar Wochen." Beim letzten Mal waren es ZWEI NÄCHTE. Ich steigere mich.
        krause: Das hat meine Frau 1974 auch gesagt.`);
      if(a==1)await D(`krause: Ich habe Rücken. Und Knie. Und Prinzipien.`);
      if(a==2)await D(`krause: Bis eben.`);
@@ -573,16 +574,17 @@ wohn:{musik:3,walk:[60,900,346,390],
      lorenzo: Ein GUTSCHEIN! Eine Woche Sonne! Für EINE Person! Auf NIEMANDEN ausgestellt!
      chris: Den schicken wir Dennis hinterher.
      lorenzo: Hier klebt ein Zettel: "Wer das findet, darf es behalten. Ich hasse Sand. Dennis."
-     lorenzo: ICH FAHRE IN DEN URLAUB!`);give('gutschein');return RAEUME.wohn.fertig16()},
+     lorenzo: Den HEBE ich mir auf! Für den Tag, an dem ich mal dringend RUHE brauche.`);give('gutschein');return RAEUME.wohn.fertig16()},
  async fertig16(){const f=F();if(!(f.wmuellsack&&f.wbecken&&f.whantel&&f.zu&&f.ordner))return;await wait(500);await D(`chris: Leer. Wirklich leer.
    lorenzo: Hallo, Echo!
    chris: Hier bist du eingezogen. Mit einem Kaktus und einem Karton.
    lorenzo: Was war eigentlich in dem Karton?
    chris: Ich habe beim Umzug reingeschaut. Da war ein Zettel drin: "Couchtisch kaufen".
-   lorenzo: ... Ich bin meiner Zeit voraus.`);await wait(700);await D(`chris: Und du willst wirklich ganz allein in den Urlaub fahren?
-   lorenzo: Eine Woche Sonne, Chris! Was soll da schon schiefgehen?
-   chris: Ruf an, wenn du wieder da bist. Ich sitze in der Schrumpelkammer.
-   lorenzo: Ich rufe an. Versprochen.`);walk('lorenzo',100,354);await walk('chris',180,356);await card(0,'Eine Woche Sonne später');return ch(1)}
+   lorenzo: ... Ich bin meiner Zeit voraus.`);await wait(700);await D(`chris: So. Und jetzt in die Schrumpelkammer. Ich zahle, wie versprochen.
+   lorenzo: Kommt Miriam auch mit?
+   chris: Sie trinkt gerade nichts. Und sie isst seit Tagen nur saure Gurken. Sie will heute Abend etwas mit mir BESPRECHEN.
+   lorenzo: Hast du etwas KAPUTT gemacht?
+   chris: Ich glaube nicht. Was soll da schon Großes kommen?`);walk('lorenzo',100,354);await walk('chris',180,356);await card(0,'Ein paar Monate später');return ch(17)}
 },
 kueche:{musik:3,walk:[60,900,346,390],
  cast:S=>[],

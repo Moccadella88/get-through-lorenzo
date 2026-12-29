@@ -16,7 +16,7 @@ const KAPITEL=[
  {t:'Viel Bier',s:{scene:'kneipe',ctrl:'chris',inv:['quittung'],pos:{x:200,y:362,dir:1},f:{duo:1}}}
 ];
 /* Eine Story bündelt mehrere Kapitel (von, bis). Neue Storys hier anhängen. */
-const STORYS=[{t:'Rugbytraining',von:26,bis:33},{t:'Chris & Lorenzo leben zusammen',von:8,bis:16},{t:'Lorenzo am Flughafen',von:1,bis:7},{t:'Chris und Miriams Hochzeit',von:17,bis:25}];
+const STORYS=[{t:'Rugbytraining',von:26,bis:33},{t:'Chris & Lorenzo leben zusammen',von:8,bis:16},{t:'Chris und Miriams Hochzeit',von:17,bis:25},{t:'Lorenzo am Flughafen',von:1,bis:7}];
 const ch=n=>Spiel.kapitel(n);
 
 /* ---------- Kombinationen im Inventar ---------- */
@@ -42,7 +42,7 @@ const KOMBI={
  'keks+loeffel':'Kekse isst man ohne Löffel. Wir sind doch hier nicht im ... ach so. Doch.',
  'guertel+tuete':'Eine Handtasche! Modisch, aber hier nicht hilfreich.',
  'karte+muenze':'Der Euro ist alles, was die Karte noch zusammenhält. Emotional.',
- 'pass+stift':'Urkundenfälschung? In meinem ERSTEN Kapitel?'
+ 'pass+stift':'Urkundenfälschung? Ich soll dem Kleinen ein VORBILD sein. Hat Miriam gesagt.'
 };
 
 /* ---------- Standardantworten ---------- */
@@ -63,7 +63,8 @@ gate:{musik:0,walk:[40,930,342,388],
   await card(1);
   await D(`lorenzo: Ah, Deutschland! Riech mal, diese Luft!
    lorenzo: Teppichreiniger. Mit einem Hauch von Vorschrift.
-   lorenzo: Jetzt nur noch schnell durch die Passkontrolle, und dann ab in die Kneipe zu Chris.
+   lorenzo: Eine Woche Sonne. Und kein einziges WÄÄÄÄÄH. Ich habe geschlafen wie ein Baby. Also wie ein ANDERES Baby.
+   lorenzo: Jetzt nur noch schnell durch die Passkontrolle, und dann ab in die Kneipe zu Chris. Er hat heute FREI bekommen. Von Miriam.
    lorenzo: Was soll da schon schiefgehen?`); await wait(700); await D(`lorenzo: Warum wird die Musik gerade so dramatisch?`); F().i1=1},
  hs:[
   {id:'flug',n:'Flugzeug',r:[26,90,90,210],at:[80,345],dir:-1,d:'look',exit:1,look:'Da drin war es eng, laut und es gab eine Salzstange. Ich vermisse es jetzt schon.',use:'Zurück? Der Pilot hat beim Abschied vor Freude geweint.'},
@@ -152,7 +153,7 @@ kontrolle:{musik:0,walk:[40,700,344,388],
   await D(`stempel: Willkommen in Deutschland. Bitte durch den Detektor.
    lorenzo: Na also! Von jetzt an läuft alles glatt!`);
   await walk('lorenzo',788,344); f.alarm=1; f.gestempelt=1; redraw(); sfx('alarm');
-  await D(`lorenzo: Das war meine Gürtelschnalle! Ganz sicher! Oder mein Charme!
+  await D(`lorenzo: Das war meine Gürtelschnalle! Ganz sicher! Oder mein Knöchel! Der war mal ein KOCHLÖFFEL!
    stempel: Es hat gepiept. Wer piept, muss zum Zoll. Geradeaus.
    lorenzo: Und wer nicht piept?
    stempel: Der hat etwas zu verbergen und muss auch zum Zoll.`);
@@ -390,11 +391,13 @@ verhoer:{musik:1,walk:S=>S.ch==5&&!S.f.duell?[745,900,344,388]:[60,900,344,388],
    lorenzo: Diesmal bin ich UNSCHULDIG! Mehr oder weniger. Eher weniger.
    telefon: Was brauchst du?
    lorenzo: 812 Euro 50. In bar. Sonst muss ich ins Gefängnis!
-   telefon: Ich BIN gerade in der Kneipe, Lorenzo. Ich warte auf Rafa. Hicks.
+   telefon: Ich BIN gerade in der Kneipe, Lorenzo. Mein erster freier Abend seit der Geburt! Ich warte auf Rafa. Hicks.
    lorenzo: Hast du getrunken?
    telefon: Ich habe acht Euro und drei Bier. Die drei Bier habe ich schon ausgegeben.
    lorenzo: Chris. Wenn du mich rausholst, zahle ich die nächste Runde.
-   telefon: Bin unterwegs.
+   telefon: Du rufst an. Dann komme ich. So ist das.
+   lorenzo: Das hast du damals am FENSTER auch gesagt!
+   telefon: Und du hast gefragt, was ist, wenn du mal im GEFÄNGNIS sitzt. Ich hätte es WISSEN müssen. Bin unterwegs.
    griesgram: Och, wie schön! Freundschaft!
    griesgram: So. Der gute Bulle hat jetzt Feierabend. ZURÜCK AN DIE WAND!`);await ch(3)},
  async duell(){const f=F();
@@ -478,6 +481,7 @@ strasse:{musik:2,walk:[40,930,344,390],
      ich: ... halt. Ich sitze seit fünf in der Kneipe. Ich habe drei Bier getrunken.
      ich: Ich sehe gerade zwei Lenkräder. Und beide schütteln den Kopf.
      ich: Wer trinkt, fährt nicht. Ich bin vielleicht blöd, aber nicht SO blöd.
+     ich: Und Miriam hat zu Hause eine Schale für Autoschlüssel. Sie hat sie seit der Hochzeit nie weggeräumt.
      ich: Es fährt doch bestimmt eine Bahn.`);await RAEUME.strasse.idee()},
    async open(){const f=F();if(f.offen)return D(`ich: Leer. Bis auf einen Pommes. Der bleibt, er gehört zur Familie.`);f.offen=1;sfx('plopp');give('duftbaum');give('muenze');
     await D(`ich: Fahren darf ich nicht. Aber plündern! Mal sehen, was im Handschuhfach ist ...
@@ -582,7 +586,11 @@ terminal:{musik:3,walk:[40,920,346,390],
    chris: Mich?
    lorenzo: Bier. Und dich. In dieser Reihenfolge.`,`chris: Wie bist du eigentlich an diese Haare gekommen?
    lorenzo: Du willst das nicht wissen. Der Mopp auch nicht.`,`lorenzo: Ist Rafa sehr sauer?
-   chris: Rafa ist nie sauer. Rafa ist nur sehr laut enttäuscht.`];const f=F();f.pl=((f.pl??-1)+1)%4;return D(l[f.pl])},
+   chris: Rafa ist nie sauer. Rafa ist nur sehr laut enttäuscht.`,`chris: Miriam hat geschrieben: "Wo bist du?"
+   lorenzo: Und was hast du geantwortet?
+   chris: "Bei Lorenzo."
+   lorenzo: Und sie?
+   chris: "Oh nein."`];const f=F();f.pl=((f.pl??-1)+1)%5;return D(l[f.pl])},
  async wachen(){const f=F();f.wa=((f.wa||0)%3)+1;
   if(f.wa==1)return D(`rudi: Sagen Sie mal, Udo und ich haben eine Nachricht von der Taxizentrale. "Ihre Uhr läuft."
     udo: Ich habe gar keine Uhr.
@@ -838,7 +846,7 @@ bahnsteig:{musik:3,walk:[60,900,346,390],
   {a:'schaffner',at:[640,356],dir:1,d:'talk',look:'Der Schaffner. Er trägt die Mütze wie eine Entschuldigung.',talk:()=>RAEUME.bahnsteig.ein(),items:{fahrscheinok:()=>RAEUME.bahnsteig.ein(),fahrschein:()=>D(`schaffner: Der ist nicht entwertet. So wertvoll darf er nicht bleiben.`),quittung:()=>D(`schaffner: Ein Bierdeckel? Damit kommen Sie höchstens nach Bayern.`)}},
   {id:'bahn',n:'Terminalbahn',r:[490,96,180,200],at:[600,354],d:'use',exit:1,look:'Die Terminalbahn. Eine Station. Fahrzeit: 94 Sekunden. Vorstrafe: seit 2009.',use:()=>RAEUME.bahnsteig.ein()},
   {a:'lorenzo',if:S=>S.f.duo,at:null,d:'talk',look:S=>S.f.wl?'Lorenzo sitzt Probe. Fehlt nur noch ein Anhänger, der beweist, dass er Gepäck ist.':'Lorenzo. Etwa eine Person. Leider.',talk:()=>RAEUME.bahnsteig.idee(),items:{wagen:()=>RAEUME.bahnsteig.pack('wagen'),anhaenger:()=>RAEUME.bahnsteig.pack('anhaenger'),fahrscheinok:()=>D(`lorenzo: Darf ich ihn halten? Nur kurz? ... Er ist wunderschön.`)}},
-  {a:'koffer',at:[350,360],dir:1,d:'talk',look:'Ein stattlicher Koffer. Vollbart, zwei Beine, Übergewicht.',take:'Vierundneunzig Kilo. Der wird nicht getragen, der wird geschoben.',talk:()=>D(`chris: Wie fühlst du dich?
+  {a:'koffer',at:[350,360],dir:1,d:'talk',look:'Ein stattlicher Koffer. Vollbart, zwei Beine, Übergewicht.',take:'Vierundneunzig Kilo. Der wird nicht getragen, der wird geschoben. Wie damals im Gedränge.',talk:()=>D(`chris: Wie fühlst du dich?
      koffer: Wie ein Koffer. Voll und missverstanden.
      chris: Koffer reden nicht.
      koffer: ... *stummes Koffergeräusch*`)}
@@ -967,6 +975,7 @@ kneipe:{musik:4,walk:[60,920,350,392],
     chris: Gumo! Ich muss los! Lorenzo sitzt im Verhör!
     gumo: Schon wieder? Was war es diesmal?
     chris: Schwarzfahren. 2009.
+    chris: Mein ERSTER freier Abend, seit das Baby da ist! Miriam hat ihn GENEHMIGT! Schriftlich!
     gumo: Hm. Die Mühlen der Justiz haben keinen Fahrplan.
     chris: Ich nehme einfach ... hicks ... mein Auto.
     gumo: Chris. Du sitzt seit fünf Uhr hier und wartest auf Rafa. Du hattest drei Bier. Du fährst heute höchstens Aufzug.
@@ -978,7 +987,9 @@ kneipe:{musik:4,walk:[60,920,350,392],
    chris: Rafa! Hast du meine Nachricht bekommen?
    rafa: Auf einem BIERDECKEL! Mit KREIDE! Ich habe sie dreimal gelesen und zweimal draufgekleckert!
    lorenzo: Rafa! Ich war im Gefängnis!
-   rafa: Und ICH war pünktlich! Wir hatten alle einen verrückten Tag!
+   rafa: Und ICH war pünktlich! Fast! Zu Chris' Hochzeit kam ich einen TAG zu spät!
+   chris: Du hast uns beim Frühstück mit Reis beworfen.
+   rafa: Wir hatten alle einen verrückten Tag!
    gumo: Hinsetzen. Alle. Ihr seht aus wie der Boden meiner Fritteuse.
    lorenzo: Gumo! Bier! Viel Bier!
    toni: Für mich eine Apfelschorle!
@@ -1038,7 +1049,8 @@ kneipe:{musik:4,walk:[60,920,350,392],
      gumo: Das kam mit der Zeit dazu.`);
    if(a=='hose')await D(`gumo: Ich habe 2004 eine lange Hose getragen. Einen ganzen Tag. Es war eine Hochzeit.
      chris: Und?
-     gumo: Sie sind geschieden.`);
+     gumo: Sie sind geschieden.
+     chris: ... Danke, dass du bei MEINER Hochzeit abgesagt hast.`);
    if(a=='ende')return D(f.nachricht?`gumo: Lauf! Und Finger weg vom Auto!`:`gumo: Du musst schreiben. DANN musst du los.`)}},
  async abgabe(){const f=F();drop('nachricht');f.nachricht=1;await D(`gumo: "Lieber Rafa, bin gleich zurück. Flughafen, Polizei, Lorenzo. Fang schon mal an. Dein Chris."
    gumo: Das ist wunderschön. Du hast "Polizei" mit Herzchen geschrieben.
@@ -1087,7 +1099,8 @@ kneipe:{musik:4,walk:[60,920,350,392],
     rafa: Also mit einem Duftbaum.`);
   if(n==4)return D(`lorenzo: Auf Kalle! Und seinen Keksss!
     rafa: Wer issst Kalle?
-    lorenzo: Ein Mann, der nur kurzzz auf dem Klo war.`);
+    lorenzo: Ein Mann, der nur kurzzz auf dem Klo war.
+    chris: Und auf den KLEINEN! Möge er immer einen Fahrschein haben!`);
   if(n==5)return D(`chris: Ich liebe diesssen Bierdeckel.
     rafa: Ich liebe diesssen Tresen.
     gumo: Der Tresen hat einen Freund, Rafa.
@@ -1111,7 +1124,8 @@ kneipe:{musik:4,walk:[60,920,350,392],
    rafa: Ich bin gerade erst ANGEKOMMEN!`);
   walk('lorenzo',1010,360);walk('rafa',1040,372);await walk('chris',1020,366);
   await D(`gumo: Setz dich, Egon. Schwarzfahren kostet hier nichts.`);await wait(900);
-  await D(`griesgram: ... Ein kleines.`);return ch(17)}
+  await D(`griesgram: ... Ein kleines.`);sfx('ring');await wait(500);await D(`gumo: Schrumpelkammer, Gumo? ... Miriam! Nein, Chris ist nicht mehr da. ... Ja. Lorenzo war dabei.
+   miriam: ... Oh nein.`,{miriam:'Miriam (am Telefon)'});await wait(700);await Spiel.abspann()}
 }
 };
 

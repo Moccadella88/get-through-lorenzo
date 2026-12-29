@@ -1,4 +1,4 @@
-/* STORY "Chris und Miriams Hochzeit": Kapitel 17 bis 25 (im Menü 1 bis 9), spielt nach dem Flughafen. */
+/* STORY "Chris und Miriams Hochzeit": Kapitel 17 bis 25 (im Menü 1 bis 9), spielt nach der WG und vor dem Flughafen. */
 KAPITEL.push(
  WG(17,'Zwei Ringe, eine Liste','planung','chris',[],300,360,1),
  WG(18,'Nur die Familie','saal','chris',[],330,362,1),
@@ -69,7 +69,7 @@ planung:{musik:3,walk:[60,900,346,390],
     miriam: ... Ronny, Phil, Fabi. Fertig.
     chris: Da fehlt Lorenzo.
     miriam: Da fehlt Lorenzo NICHT.`);
-  const R=[['Er hat in unserer Wohnung den FUSSBODEN gebügelt!','Und seitdem hatte der Boden keine einzige Falte mehr.'],['Er ist nach EINER Woche Urlaub im VERHÖRRAUM gelandet!','Genau. Und wen hat er angerufen? Mich. Wen soll ICH denn anrufen?'],['Er wird das ganze Bier austrinken!','Dann bleibt für die Verwandtschaft weniger. Denk an Tante Gisela.'],['Er wird irgendetwas KAPUTT machen!','Höchstens sich selbst.']];
+  const R=[['Er hat in unserer Wohnung den FUSSBODEN gebügelt!','Und seitdem hatte der Boden keine einzige Falte mehr.'],['Er hatte beim Rugby BIER auf der Auswechselbank!','Und dann haben wir GEWONNEN. Ohne ihn wären wir nüchtern und Verlierer.'],['Er wird das ganze Bier austrinken!','Dann bleibt für die Verwandtschaft weniger. Denk an Tante Gisela.'],['Er wird irgendetwas KAPUTT machen!','Höchstens sich selbst.']];
   let g=0,pool=[];while(g<3){if(!pool.length)pool=R.slice().sort(()=>Math.random()-.5);const q=pool.pop();await say('miriam',q[0]);const fa=R.filter(x=>x!==q).sort(()=>Math.random()-.5).slice(0,2);const a=await choose([[q[1],1],[fa[0][1],0],[fa[1][1],0],['Bitte?',2]].sort(()=>Math.random()-.5));
    if(a==1){g++;sfx('treffer');Spiel.wackel('miriam');await D(g==1?`miriam: ... Hm. Das zählt nicht.`:g==2?`miriam: Hör auf, recht zu haben!`:`miriam: ... Mist.`)}else await D(a==2?`miriam: Nein. Aber süß.`:`miriam: Das war die Antwort auf eine ganz andere Frage.`)}
   await D(`chris: Miriam. Er hat mit mir auf dem Balkon geraucht, als alles leer war. Er ist mein bester Freund.
@@ -401,7 +401,7 @@ foyer:{musik:3,walk:[60,900,346,390],
  hs:[
   {id:'draussen',n:'Ausgang',r:[26,90,90,212],at:[80,354],dir:-1,d:'use',exit:1,look:'Draußen steht das Hochzeitsauto. Mit dreißig Dosen hinten dran.',use:()=>D(`ich: Von der eigenen Hochzeit läuft man nicht weg.`)},
   {id:'garderobeh',n:'Garderobe',r:[166,108,200,186],at:[280,356],d:'look',look:S=>S.ch==23&&!S.f.gaeste?'Drei Jacken sind noch da: eine mit Fußballschal, eine mit Kochbuch in der Tasche, eine mit Glitzer.':'Hundert Jacken. Neunundneunzig davon sind schwarz.',...alle(()=>RAEUME.foyer.jacken())},
-  {id:'gaestebuch',n:'Gästebuch',r:[420,218,100,86],at:[466,356],d:'look',look:['"Alles Gute! Tobi." "Tolles Schnitzel! Jens." "Ich war das nicht! Lorenzo."','Auf der letzten Seite steht: "Ich habe alles mitgeschrieben. Krause."']},
+  {id:'gaestebuch',n:'Gästebuch',r:[420,218,100,86],at:[466,356],d:'look',look:['"Alles Gute! Tobi." "Tolles Schnitzel! Jens." "Ich war das nicht! Lorenzo." "Nächstes Mal ZEHN KILOMETER vor der Torte! Alan."','Auf der letzten Seite steht: "Ich habe alles mitgeschrieben. Krause."']},
   {id:'ballons',n:'Luftballons',r:[540,60,130,130],at:[600,354],d:'look',look:'Herzballons an dünner Nylonschnur. Sehr stabil. Ein Kind ist fast abgehoben.',...alle(()=>RAEUME.foyer.ballons())},
   {id:'geschenke',n:'Geschenketisch',r:[556,206,130,96],at:[616,356],d:'look',look:'Vier Toaster, drei Fondue-Sets und ein Umschlag von Herrn Krause: "Gutschein für einmal Nicht-Mitschreiben."',...alle(()=>RAEUME.foyer.geschenke())},
   {id:'abstell',n:'Abstellraum',r:[706,92,86,202],at:[748,354],d:'open',look:'Der Abstellraum. Dahinter riecht es nach Putzmittel und Leidenschaft.',...alle(()=>RAEUME.foyer.abstell()),items:{rose:()=>RAEUME.foyer.carmen(1)}},
@@ -453,7 +453,7 @@ kegel:{musik:2,walk:[60,900,346,390],
   {id:'zurueck',n:'Zum Saal',r:[26,90,90,212],at:[80,354],dir:-1,d:'use',exit:1,use:()=>S_().ch==19?D(`lorenzo: Ich gehe hier nicht weg, bevor alle neune gefallen sind.`):go('saal',860,356,-1)},
   {id:'tafelk',n:'Ergebnistafel',r:[166,82,130,96],at:[230,354],d:'look',look:S=>S.ch>19?'"Lorenzo: 9 Kegel, 1 Knöchel." Neuer Bahnrekord.':'"Robin 7, Jens 6, Tante Gisela 9." Gisela hat das Feld dreimal unterstrichen.'},
   {id:'bahn',n:'Kegelbahn',r:[340,130,240,170],at:[460,362],d:'use',look:S=>S.ch==19&&!S.f.frei?'Die Kegel hängen kreuz und quer in den Seilen. Einer schaut mich an.':'Neun Kegel. Eine Bahn. Frisch geölt. ZU frisch.',use:()=>RAEUME.kegel.werfen(),items:{kegelkugel:()=>RAEUME.kegel.werfen(),queue:()=>RAEUME.kegel.entwirren()}},
-  {id:'ruecklauf',n:'Kugelrücklauf',r:[606,232,116,72],at:[660,358],d:'use',look:S=>S.ch==24?'Sechs Kugeln. In einem der Löcher glitzert etwas.':'Der Kugelrücklauf. Er spuckt Kugeln aus wie Rafa Olivenkerne.',...alle(()=>RAEUME.kegel.kugel()),items:{zahnstocher:()=>RAEUME.kegel.ring()}},
+  {id:'ruecklauf',n:'Kugelrücklauf',r:[606,232,116,72],at:[660,358],d:'use',look:S=>S.ch==24?'Sechs Kugeln. In einem der Löcher glitzert etwas.':'Der Kugelrücklauf. Er spuckt Kugeln aus wie Trainer Alan Befehle.',...alle(()=>RAEUME.kegel.kugel()),items:{zahnstocher:()=>RAEUME.kegel.ring()}},
   {id:'hebel',n:'Hebel der Kegelmaschine',r:[596,96,56,82],at:[620,354],d:'use',look:'"Kegel aufstellen." Darunter: "Nur mit Gefühl."',...alle(()=>RAEUME.kegel.hebel())},
   {id:'staender',n:'Billardqueues',r:[738,100,54,150],at:[740,354],dir:1,d:'take',look:'Drei Billardqueues. Der Billardtisch wurde 1988 gestohlen. Die Queues warten noch.',...alle(()=>RAEUME.kegel.queue())},
   {id:'tresen',n:'Kleiner Tresen',r:[160,218,140,82],at:[240,358],d:'look',look:'Ein Tresen mit Servietten, Zahnstochern und einer Schale Erdnüsse von 1993.',...alle(()=>RAEUME.kegel.tresen())},
@@ -554,7 +554,13 @@ hotel:{musik:1,walk:[60,900,346,390],
     miriam: Nur die Kegelbahn.
     chris: Ich liebe dich, Frau Ehefrau.
     miriam: Ich dich auch, Herr Ehemann. Und jetzt mach das LICHT aus.`);sfx('tasten');f.dunkel=1;remove('chris');remove('miriam');redraw();await wait(1200);await D(`gegen: *quietsch* *quietsch* *quietsch*`,{gegen:'Das Bett'});await wait(500);await D(`gegen: *klopf klopf* RUHE DA DRÜBEN! ICH HABE EINEN KNÖCHEL!
-    gegen: ... Hat jemand ÖL?`,{gegen:'Lorenzo (durch die Wand)'});await wait(900);await card(0,'Vier Monate später');await D(`gegen: WÄÄÄÄÄH!`,{gegen:'Jemand Neues'});await D(`gegen: Darf ich ihm Kegeln beibringen?`,{gegen:'Lorenzo'});await D(`gegen: NEIN!`,{gegen:'Chris und Miriam'});await Spiel.abspann()}
+    gegen: ... Hat jemand ÖL?`,{gegen:'Lorenzo (durch die Wand)'});await wait(900);await card(0,'Vier Monate später');await D(`gegen: WÄÄÄÄÄH!`,{gegen:'Jemand Neues'});await D(`gegen: Darf ich ihm Kegeln beibringen?`,{gegen:'Lorenzo'});await D(`gegen: NEIN!`,{gegen:'Chris und Miriam'});await D(`gegen: WÄÄÄÄÄÄÄÄÄH!`,{gegen:'Jemand Neues'});await D(`lorenzo: Er ist LAUTER als Trainer Alan! Ich habe seit drei Wochen nicht geschlafen!
+    miriam: Du wohnst hier gar nicht, Lorenzo.
+    lorenzo: Ich HELFE! ... Moment. RUHE. Ich brauche RUHE. Der GUTSCHEIN!
+    chris: Eine Woche Sonne? Ganz allein?
+    lorenzo: Was soll da schon schiefgehen?
+    chris: Ruf an, wenn du wieder da bist. Ich sitze in der Schrumpelkammer.
+    miriam: EINEN Abend, Chris. EINEN.`);await card(0,'Eine Woche Sonne später');return ch(1)}
 },
 bad:{musik:1,walk:[60,900,346,390],cast:S=>[],
  async enter(){const f=F();if(f.i2)return;f.i2=1;await D(`ich: Das Badezimmer. *tick* *tick* *tick* Hier wird es LAUTER.`)},

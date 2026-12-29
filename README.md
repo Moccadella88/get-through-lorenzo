@@ -13,6 +13,8 @@ Live schalten heißt: `demo` in `main` übernehmen. GitHub Pages liefert `main` 
 
 ## Aufbau
 
+Reihenfolge der Storys im Spiel: Rugbytraining (26 bis 33), Zusammenleben (8 bis 16), Hochzeit (17 bis 25), Flughafen (1 bis 7). Die Nummern sind intern, die Reihenfolge steht in `STORYS`.
+
 - `geschichte.js`: Storys (`STORYS`), Kapitel, Räume, Rätsel, Dialoge, Tipps
 - `rugby.js`: Story „Rugbytraining“ (intern Kapitel 26 bis 33, steht im Menü an erster Stelle)
 - `rugbybild.js`: Figuren, Trikots, Gegenstände und Schauplätze dieser Story

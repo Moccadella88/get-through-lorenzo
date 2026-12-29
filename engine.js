@@ -180,7 +180,7 @@ function zeigTitel(){run++;busy=false;wahl=null;fast=false;talkEl.hidden=true;$(
 $('#neu').onclick=()=>starte(()=>kapitel(STORYS[0].von));
 $('#weiter').onclick=()=>{const s=load();if(!s)return;starte(()=>{Object.values(acts).forEach(a=>a.el.remove());acts={};if(s.v!==2){S=s;return kapitel(s.ch)}S=s;return go(S.scene,S.pos.x,S.pos.y,S.pos.dir)})};
 $('#kapbtn').onclick=()=>{$('#kap').hidden=!$('#kap').hidden;kapitelListe('#kap')};
-async function abspann(){await wait(900);$('#abspann').hidden=false;musik(8);S=JSON.parse(JSON.stringify({v:2,ch:25,...KAPITEL[24].s}));save();await new Promise(()=>{})}
+async function abspann(){await wait(900);$('#abspann').hidden=false;musik(8);S=JSON.parse(JSON.stringify({v:2,ch:7,...KAPITEL[6].s}));save();await new Promise(()=>{})}
 $('#nochmal').onclick=zeigTitel;
 
 /* ---------- Ton ---------- */
