@@ -65,11 +65,14 @@ function kamera(){let c=manual;if(c==null){const a=acts[focus]||me();c=a?a.x-vis
 (function tick(){if(S&&!titel)kamera();requestAnimationFrame(tick)})();
 
 /* ---------- Sprache ---------- */
+let sagSeit=0;
+/* ein schneller Doppelklick soll keine Zeile verschlucken */
+const weiterlesen=()=>{if(performance.now()-sagSeit>250)skipSay?.()};
 async function say(id,text,namen={}){id=id==='ich'?S.ctrl:id;const o=FIGUREN[id],a=acts[id];if(fast)return wait(0);
  focus=a?id:null;manual=null;talkEl.dataset.id=id;talkEl.style.color=o.farbe;talkEl.replaceChildren();
  if(!a){const b=document.createElement('b');b.textContent=tr(namen[id]||o.name);talkEl.append(b)}
  text=tr(text);talkEl.append(text);talkEl.hidden=false;a?.el.classList.add('redet');kamera();
- const r=run;await Promise.race([sleep(Math.max(1500,700+text.length*62)),new Promise(z=>skipSay=z)]);skipSay=null;
+ const r=run;talkEl.classList.add('wartet');satz.textContent=tr('Tippen oder klicken, um weiterzulesen');sagSeit=performance.now();const mund=setTimeout(()=>a?.el.classList.remove('redet'),Math.max(1200,text.length*62));await new Promise(z=>skipSay=z);skipSay=null;clearTimeout(mund);talkEl.classList.remove('wartet');if(r===run)satz.textContent='';
  a?.el.classList.remove('redet');if(r===run)talkEl.hidden=true;await guard(Promise.resolve());if(!fast)await wait(90)}
 async function D(t,namen){for(const z of t.split('\n')){const m=z.trim().match(/^(\w+):\s*(.+)$/);if(m)await say(m[1],m[2],namen)}}
 function choose(o){fast=false;const l=o.map((x,i)=>Array.isArray(x)?x:[x,i]);
@@ -145,8 +148,9 @@ const welt=e=>{const b=view.getBoundingClientRect();return[(e.clientX-b.left)/sc
 view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ptr={x:e.clientX,c:cam,zog:false,id:e.pointerId}});
 addEventListener('pointermove',e=>{if(titel)return;if(ptr&&ptr.id===e.pointerId){const d=e.clientX-ptr.x;if(Math.abs(d)>12&&vis<W-5)ptr.zog=true;if(ptr.zog&&!busy)manual=Math.max(0,Math.min(W-vis,ptr.c-d/scale));return}
  if(e.pointerType==='mouse'&&!busy&&S){const drin=e.target.closest('#view'),h=drin&&treffer(...welt(e));view.style.cursor=h?'pointer':'crosshair';if(h!==hover){hover=h;if(h)satz.textContent=satzText(h);else ui()}}});
-addEventListener('pointercancel',()=>ptr=null);
-addEventListener('pointerup',e=>{const p=ptr;ptr=null;if(!p||p.zog||titel||!S)return;if(skipSay)return skipSay();if(busy)return;
+addEventListener('pointercancel',()=>{ptr=null;tafelTipp=false});
+let tafelTipp=false;$('#tafel').addEventListener('pointerdown',()=>tafelTipp=!!skipSay);
+addEventListener('pointerup',e=>{const p=ptr,tt=tafelTipp;ptr=null;tafelTipp=false;if(tt&&skipSay&&!titel)return weiterlesen();if(!p||p.zog||titel||!S)return;if(skipSay)return weiterlesen();if(busy)return;
  const[x,y]=welt(e),h=treffer(x,y);if(h)return tun(h);if(y>280){const t=++moveTok;if(!verb&&!item||y>330)spieler(x,y).then(()=>{if(t===moveTok&&!busy){const a=me();S.pos={x:a.x,y:a.y,dir:a.dir};save()}})}
  verb=null;item=null;ui()});
 view.addEventListener('contextmenu',e=>{e.preventDefault();if(busy||titel)return;const h=treffer(...welt(e));if(h){verb='look';item=null;tun(h)}});
@@ -159,7 +163,7 @@ $('#mehr').onclick=()=>{stufe=1;$('#tipptext').hidden=false;$('#mehr').hidden=tr
 $('#b-menue').onclick=()=>{kapitelListe('#kapitel2');dialog('#menue',true)};
 document.querySelectorAll('[data-zu]').forEach(b=>b.onclick=()=>dialog());
 $('#zumtitel').onclick=()=>{dialog();zeigTitel()};
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.dlg:not([hidden])'))dialog();else ueberspringen()}else if(e.key==='.'||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();skipSay?.()}else if(e.key==='f'||e.key==='F')vollbild();else if(!busy&&!titel&&/^[1-6]$/.test(e.key)){$('#verben').children[e.key-1].click()}else if(wahl&&/^[1-9]$/.test(e.key))$('#wahl').children[e.key-1]?.click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.dlg:not([hidden])'))dialog();else ueberspringen()}else if(e.key==='.'||((e.key===' '||e.key==='Enter')&&!e.target.closest?.('button'))){e.preventDefault();if(!document.querySelector('.dlg:not([hidden])'))weiterlesen()}else if(e.key==='f'||e.key==='F')vollbild();else if(!busy&&!titel&&/^[1-6]$/.test(e.key)){$('#verben').children[e.key-1].click()}else if(wahl&&/^[1-9]$/.test(e.key))$('#wahl').children[e.key-1]?.click()});
 
 /* ---------- Sprache und Vollbild ---------- */
 function setzeSprache(l){sprache=l;try{localStorage.setItem(KEY+'l',l)}catch{}document.documentElement.lang=l;

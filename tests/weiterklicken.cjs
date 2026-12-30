@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([['h',360,740,1,'de'],['q',740,340,1,'en'],['d',1280,720,0,'de']].map(async([n,w,h,m,l])=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:m?2:1,hasTouch:!!m,isMobile:!!m}),p=await c.newPage();p.on('pageerror',e=>console.log(n,'ERR',e.message));await p.addInitScript(l=>localStorage.setItem('lorenzo-demo-1l',l),l);await p.goto('http://127.0.0.1:8123/index.html');await p.waitForTimeout(500);
+await p.evaluate(()=>{document.querySelector('#b-menue').click();document.querySelector('#kapitel2 [data-kap="26"]').click()});
+const T=()=>p.evaluate(()=>document.querySelector('#rede').hidden?'':document.querySelector('#rede').innerText);const da=()=>p.waitForFunction(()=>!document.querySelector('#rede').hidden&&document.querySelector('#rede').classList.contains('wartet'),null,{timeout:9000});
+const tip=(x,y)=>m?p.touchscreen.tap(x,y):p.mouse.click(x,y);
+await da();const t1=await T();await p.waitForTimeout(9000);const t2=await T();console.log(n,'bleibt 9s stehen:',t1===t2,'Mund zu:',await p.evaluate(()=>!document.querySelector('.redet')));await p.screenshot({path:`tests/bilder/kl-${n}.png`});
+const V=await p.evaluate(()=>{const r=document.querySelector('#view').getBoundingClientRect(),t=document.querySelector('#tafel').getBoundingClientRect();return[[r.left+r.width/2,r.top+r.height*.7],[t.left+t.width/2,t.top+t.height*.5]]});
+await tip(...V[0]);await p.waitForTimeout(350);const t3=await T();await p.waitForTimeout(300);await tip(...V[1]);await p.waitForTimeout(350);const t4=await T();console.log(n,'Szene:',t3!==t2&&!!t3,'Tafel:',t4!==t3&&!!t4);
+await p.waitForTimeout(300);if(m){await tip(...V[0]);await tip(...V[0])}else await p.mouse.dblclick(...V[0]);await p.waitForTimeout(400);console.log(n,'nach Doppeltipp:',(await T()).slice(0,50));
+if(!m){await p.keyboard.press('Enter');await p.waitForTimeout(400);console.log('Enter:',(await T()).slice(0,50))}
+let k=0;while(await p.evaluate(()=>Spiel.test.busy())&&k<40){await p.waitForTimeout(300);await tip(...V[k%2]);k++}
+console.log(n,'fertig nach',k,'Tipps; Satz:',await p.evaluate(()=>document.querySelector('#satz').textContent+'|'+document.querySelector('#verben [aria-pressed=true]')))}));await b.close()})()

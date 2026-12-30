@@ -5102,6 +5102,7 @@ const ENGLISCH={
 "Schrumpelkammer": "Schrumpelkammer",
 "Beschlagnahmt": "Confiscated",
 "Röntgen": "X-ray",
+"Tippen oder klicken, um weiterzulesen": "Tap or click to continue",
 "Bald": "Coming soon",
 "Farben seltsam? Schalte im Samsung-Browser den Dark Mode für Webseiten aus: Menü, Einstellungen, Dark Mode.": "Strange colours? Turn off dark mode for websites in the Samsung browser: menu, settings, dark mode.",
 "Beim Rugby: acht Verteidiger, ein Blecheimer und alle Gläser im Clubhaus.": "At rugby: eight defenders, one tin bucket and every glass in the clubhouse.",
