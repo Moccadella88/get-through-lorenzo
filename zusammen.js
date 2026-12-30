@@ -83,7 +83,7 @@ haustuer:{musik:2,walk:[60,900,346,390],
    miriam: Und wo ist der jetzt?
    lorenzo: Auf dem Sofa.`,`chris: Warum nehmen wir eigentlich keinen Umzugswagen?
    miriam: Für VIERZIG METER?
-   lorenzo: Ich hätte gern abgestimmt.`,`miriam: Die Hunde warten schon oben. Bolle bewacht das Bett, das noch nicht da ist.`],'mi')},
+   lorenzo: Ich hätte gern abgestimmt.`,`miriam: Die Hunde warten schon oben. Happy bewacht das Bett, das noch nicht da ist.`],'mi')},
  async brett(){const f=F();if(f.brett)return nachbar();if(!f.l1)return D(`krause: Finger weg vom Rollbrett! Das ist kein Spielzeug. Das ist ein FAHRZEUG.`);
   await D(`chris: Herr Krause, dürfen wir Ihr Rollbrett leihen?
    krause: Was bekomme ich dafür?`);
@@ -110,8 +110,8 @@ haustuer:{musik:2,walk:[60,900,346,390],
      chris: Du BIST die Bremse!
      lorenzo: AAAAAAAH!`);sfx('stempel');await wait(400);await D(`miriam: Der Schrank ist jetzt oben. Wie hat er das ohne Aufzug geschafft?
      lorenzo: Schwung.`)}
-  if(was==3){f.l3=1;await D(`chris: Letzte Fuhre! Bolle, Krümel ... ZIEHT!
-     bolle: WUFF!`,{bolle:'Bolle'});sfx('zug');await D(`lorenzo: Ich fahre SOFA! Auf der STRASSE! Mit HUNDEN! Das ist der beste Tag meines Lebens!
+  if(was==3){f.l3=1;await D(`chris: Letzte Fuhre! Happy, Sunny ... ZIEHT!
+     bolle: WUFF!`,{bolle:'Happy'});sfx('zug');await D(`lorenzo: Ich fahre SOFA! Auf der STRASSE! Mit HUNDEN! Das ist der beste Tag meines Lebens!
      krause: Fahrzeug ohne Kennzeichen. Fahrer im Schlafanzug. Ich brauche ein neues Notizbuch.
      miriam: Alles da! Wir wohnen jetzt offiziell hier!
      chris: Und die alte Wohnung?
@@ -148,7 +148,7 @@ flur:{musik:2,walk:[60,900,346,390],
   if(c==13&&!f.i1){f.i1=1;await card(13);sfx('ring');await D(`miriam: Hallo, ihr zwei! Ich bin da! Für immer!
     lorenzo: Für IMMER immer?
     bolle: WUFF!
-    miriam: Das ist Bolle. Der andere liegt schon auf deinem Sofa. Er heißt Krümel.
+    miriam: Das ist Happy. Der andere liegt schon auf deinem Sofa. Er heißt Sunny.
     lorenzo: Auf MEINEM Sofa? Das ist mein Bett. Und mein Büro.
     miriam: Ab heute gibt es hier Regeln, Lorenzo. Schuhe ins Regal, Wäsche sortiert, Hund vom Sofa. DANN gibt es Abendessen.
     lorenzo: Chris? Hast du das gewusst?
@@ -176,7 +176,7 @@ flur:{musik:2,walk:[60,900,346,390],
     if(a==3)return D(`chris: Mein Haus ist dein Haus. Meine Zahnbürste nicht.`)}},items:{kaktus:()=>D(`chris: Nicht mir! Ans FENSTER! AU!`),karton:()=>D(`chris: Was klappert da drin?
       lorenzo: Meine Vergangenheit.`)}}]),
   ...wenn(13,[{a:'miriam',if:S=>!S.f.nacht,at:[410,358],dir:-1,d:'talk',look:'Miriam. Sie hat die Lage im Blick. Und die Lage hat Angst.',talk:()=>RAEUME.flur.miriam(),items:{schuh:()=>D(`miriam: Nicht mir. Ins REGAL.`),leckerli:()=>D(`miriam: Die sind für die Hunde, Lorenzo. Leg das zurück. Du kaust ja schon.`)}},
-   {a:'bolle',at:[520,362],dir:1,d:'talk',look:S=>S.f.schuhda||S.f.nacht?'Bolle. Er heult gern mit. Bei allem.':'Bolle. Er hat meinen linken Schuh im Maul und Liebe in den Augen.',talk:()=>D(`lorenzo: Gibst du mir den Schuh? Bitte?
+   {a:'bolle',at:[520,362],dir:1,d:'talk',look:S=>S.f.schuhda||S.f.nacht?'Happy. Er heult gern mit. Bei allem.':'Happy. Er hat meinen linken Schuh im Maul und Liebe in den Augen.',talk:()=>D(`lorenzo: Gibst du mir den Schuh? Bitte?
       bolle: Wmpf.
       lorenzo: Das war ein Nein mit Schuh im Mund.`),take:()=>D(`ich: Ich ziehe ... er zieht ... er gewinnt.`),items:{leckerli:async()=>{const f=F();if(f.schuhda)return D(`bolle: WUFF!
         ich: Du hattest schon eins. Ich auch.`);f.schuhda=1;drop('leckerli');sfx('plopp');give('schuh');await D(`bolle: WUFF! *schmatz*
@@ -218,7 +218,7 @@ flur:{musik:2,walk:[60,900,346,390],
   if(c==9)return D(`ich: Den Strom abstellen? Da hängt meine KONSOLE dran!`);
   return D(`ich: Lieber nicht. Beim letzten Mal habe ich den Kühlschrank vom Nachbarn erwischt.`)},
  async miriam(){const f=F();for(;;){const a=await choose([['Was muss ich noch machen?',0],['Wie bekomme ich den Hund vom Sofa?',1],['Darf ich wenigstens abends zocken?',2],['Jawohl, Chefin.',3]]);
-   if(a==0)await D(!f.schuhe?`miriam: Die Schuhe. Bolle hat sich einen davon ausgeliehen. Er nimmt nur Tauschgeschäfte an.`:!f.waesche?`miriam: Die Wäsche. Der Korb steht in der Küche. Schau vorher auf die Etiketten!`:`miriam: Krümel vom Sofa. Mit STIMME, Lorenzo. Nicht mit Diskussion.`);
+   if(a==0)await D(!f.schuhe?`miriam: Die Schuhe. Happy hat sich einen davon ausgeliehen. Er nimmt nur Tauschgeschäfte an.`:!f.waesche?`miriam: Die Wäsche. Der Korb steht in der Küche. Schau vorher auf die Etiketten!`:`miriam: Sunny vom Sofa. Mit STIMME, Lorenzo. Nicht mit Diskussion.`);
    if(a==1){f.kommando=1;await D(`miriam: Er hört nur auf ein einziges Wort. "Körbchen!" Kurz, freundlich, bestimmt.
      lorenzo: Und wenn ich "Bitte, bitte" sage?
      miriam: Dann gehört ihm auch das Kissen.`)}
@@ -226,7 +226,7 @@ flur:{musik:2,walk:[60,900,346,390],
      lorenzo: Hundestunden oder Menschenstunden?`);
    if(a==3)return D(`miriam: Er lernt schnell. Schneller als Chris.`)}},
  async schuhe(){const f=F();if(f.schuhe)return D(`ich: Ich fasse das nicht mehr an. Es ist zu schön.`);if(!has('schuh'))return D(`ich: Elf Schuhe. Das ist entweder ein Rätsel oder ein Hund.
-     ich: Bolle hat den zwölften.`);drop('schuh');f.schuhe=1;sfx('ding');redraw();await D(`ich: Paarweise. Spitze nach vorn. Wer BIN ich?`);return RAEUME.wohn.fertig13()},
+     ich: Happy hat den zwölften.`);drop('schuh');f.schuhe=1;sfx('ding');redraw();await D(`ich: Paarweise. Spitze nach vorn. Wer BIN ich?`);return RAEUME.wohn.fertig13()},
  async leinen(){const f=F();if(has('leinen')||f.sofaDa)return D(`ich: Leer. Nur der Schal hängt noch da. Er bleibt bei der Wohnung.`);if(!f.l2)return D(`ich: Zwei Hundeleinen. Wir gehen aber nicht Gassi, wir ziehen um. Noch.`);sfx('plopp');give('leinen');await D(`ich: Zwei Hundeleinen. Geprüft bis zwei Hunde.`)},
  async oel(){const f=F();if(!f.nacht||f.geoelt)return D(`ich: Ich öle nichts, was mich nicht darum bittet.`);f.geoelt=1;drop('oel');await D(`ich: Ich schiebe das Öl unter der Tür durch. Für das BETT! Das BETT quietscht!`);await wait(500);await D(`gegen: Oh! DANKE, Lorenzo!
    ich: Bitte sagt mir NICHT, wofür ihr es benutzt.`,{gegen:'Stimmen aus dem Schlafzimmer'})}
@@ -304,7 +304,7 @@ wohn:{musik:3,walk:[60,900,346,390],
    {id:'eisen',n:S=>S.f.aus?'Bügeleisen (immer noch heiß)':'Heißes Bügeleisen',if:S=>!S.f.eisen,r:[534,326,70,40],at:[610,364],dir:-1,d:'look',look:'Es zischt. Das Parkett zischt zurück.',use:()=>RAEUME.wohn.eisen(),take:()=>RAEUME.wohn.eisen(),items:{topflappen:()=>RAEUME.wohn.eisen(1)}},
    {id:'fleck',n:'Brandfleck',if:S=>!!S.f.eisen,r:[534,340,70,26],at:[610,364],dir:-1,d:'look',look:'Ein Brandfleck in Form eines Bügeleisens. Wie ein Tatort, nur kleiner.',use:'Wegrubbeln? Das ist jetzt Teil der Wohnung. Und der Kaution.'},
    {a:'lorenzob',at:[340,362],dir:1,d:'talk',look:'Lorenzo sitzt im Schneidersitz auf dem Boden, umarmt Opas Flasche und ist sehr zufrieden mit sich.',talk:()=>RAEUME.wohn.suff(),take:()=>RAEUME.wohn.flasche(),items:{saft:()=>RAEUME.wohn.flasche(1),topflappen:()=>D(`lorenzob: Isss das ein Hut?`)}}]),
-  ...wenn(13,[{a:'kruemel',at:[430,360],dir:1,d:'talk',look:'Krümel. Vierzig Zentimeter Hund auf zwei Metern Sofa. Er füllt es komplett aus.',take:'Er wird schwerer, wenn man ihn hochhebt. Das ist keine Physik, das ist Absicht.',talk:()=>RAEUME.wohn.kruemel(),items:{leckerli:()=>D(`kruemel: *schmatz*
+  ...wenn(13,[{a:'kruemel',at:[430,360],dir:1,d:'talk',look:'Sunny. Vierzig Zentimeter Hund auf zwei Metern Sofa. Er füllt es komplett aus.',take:'Er wird schwerer, wenn man ihn hochhebt. Das ist keine Physik, das ist Absicht.',talk:()=>RAEUME.wohn.kruemel(),items:{leckerli:()=>D(`kruemel: *schmatz*
       ich: Danke, dass du dich für Leckerli gar nicht bewegst.`)}}]),
   ...wenn(14,[{a:'lorenzos',at:[450,362],dir:1,d:'talk',look:'Lorenzo und das Sofa. Man sieht nicht mehr, wo der eine aufhört.',talk:()=>RAEUME.wohn.sofa(),take:()=>RAEUME.wohn.sofa(),items:{leinen:()=>RAEUME.wohn.sofa(1),gurt:()=>D(`lorenzos: Anschnallen? Vernünftig.`)}}]),
   ...wenn(15,[
@@ -479,7 +479,7 @@ wohn:{musik:3,walk:[60,900,346,390],
       lorenzos: Ich bin ein Teil des Sofas. Trag mich.
       chris: Ich allein bekomme das nie von der Stelle. Ich bräuchte Zugtiere.
       lorenzos: Miriam hat doch zwei.`);
-   drop('leinen');await D(`chris: Leinen dran ... BOLLE! KRÜMEL! LECKERLI!`);put('bolle',-60,356,1);put('kruemel',-90,362,1);walk('kruemel',380,364);await walk('bolle',430,356);await D(`bolle: WUFF!
+   drop('leinen');await D(`chris: Leinen dran ... HAPPY! SUNNY! LECKERLI!`);put('bolle',-60,356,1);put('kruemel',-90,362,1);walk('kruemel',380,364);await walk('bolle',430,356);await D(`bolle: WUFF!
       lorenzos: Moment. Was habt ihr vor? Warum bewegt sich die WAND?
       chris: Die Wand steht still, Lorenzo.`);f.sofaDa=1;f.duo=0;sfx('zug');return go('haustuer',650,360,1)}
   if(c!=13)return;
@@ -494,7 +494,7 @@ wohn:{musik:3,walk:[60,900,346,390],
   if(!f.pappe)return D(`gegen: HIHIHI! JA! NOCH MAL!
      bolle: AUUUUUUUH!
      ich: Das Quietschen ist weg. Jetzt hört man den REST besser. Und der Hund singt mit.
-     ich: Eierkartons! Wie im Tonstudio! Die müssen an die Wand!`,{gegen:'Geräusche aus dem Schlafzimmer',bolle:'Bolle'});
+     ich: Eierkartons! Wie im Tonstudio! Die müssen an die Wand!`,{gegen:'Geräusche aus dem Schlafzimmer',bolle:'Happy'});
   return D(`ich: Hoffnungslos. Ich brauche einen Ort ohne Wände. Oder nur mit Wänden. Winzig, dunkel, voller Besen ...`)},
  async kammerschlaf(){const f=F();if(!f.pappe)return D(`ich: In der Besenkammer schlafen? SO verzweifelt bin ich noch nicht.`);await D(`ich: Dunkel. Eng. Ein Staubsauger zum Anlehnen. Und ... STILLE.
     bolle: Wuff?
@@ -657,7 +657,7 @@ kueche:{musik:3,walk:[60,900,346,390],
      chris: Etwas GROSSES, Lorenzo.`,{gegen:'Lorenzo (aus dem Wohnzimmer)'});return ch(13)},
  async waesche(){const f=F();if(f.waesche)return D(`ich: Ich fasse sie nicht mehr an. Sie ist jetzt ein Denkmal.`);await D(`ich: Also gut. Das rote T-Shirt von Chris. Wohin?`);
   let a=await choose([['Zu den weißen Handtüchern. Kontraste!',0],['Zur Buntwäsche.',1],['Aus dem Fenster.',2]]);if(a!=1)return D(a==0?`gegen: ICH HÖRE DAS, LORENZO!`:`gegen: Das war sein Lieblings-T-Shirt! Noch mal von vorn!`,{gegen:'Miriam (aus dem Flur)'});
-  await D(`ich: Und Miriams Wollpullover. Auf dem Etikett ist ein Händchen in einer Schüssel.`);a=await choose([['Neunzig Grad. Sauber ist sauber.',0],['Suppe.',2],['Handwäsche. Kalt.',1]]);if(a!=1)return D(a==0?`gegen: Dann passt er danach KRÜMEL! Noch mal!`:`gegen: SUPPE?! Noch mal!`,{gegen:'Miriam (aus dem Flur)'});
+  await D(`ich: Und Miriams Wollpullover. Auf dem Etikett ist ein Händchen in einer Schüssel.`);a=await choose([['Neunzig Grad. Sauber ist sauber.',0],['Suppe.',2],['Handwäsche. Kalt.',1]]);if(a!=1)return D(a==0?`gegen: Dann passt er danach SUNNY! Noch mal!`:`gegen: SUPPE?! Noch mal!`,{gegen:'Miriam (aus dem Flur)'});
   f.waesche=1;sfx('ding');redraw();await D(`ich: Bunt zu bunt, Wolle von Hand, Socken ... paarweise? Es gibt sie PAARWEISE?`);return RAEUME.wohn.fertig13()},
  async leckerli(){if(has('leckerli')||F().schuhda)return D(`ich: Eins reicht. Das zweite war für mich. Es war ... knusprig.`);sfx('plopp');give('leckerli');await D(`ich: Ein Leckerli. Tauschware für Verhandlungen auf Augenhöhe. Also sehr weit unten.`)},
  async pappe(){const f=F();if(!f.geoelt)return D(`ich: Erst mal das Quietschen loswerden. Dagegen hilft keine Pappe.`);drop('eierkartons');f.pappe=1;sfx('stempel');redraw();await D(`ich: Zwölf Kartons, professionell angeklebt mit Marmelade ... Ruhe?
@@ -860,9 +860,9 @@ neu:{musik:1,walk:[60,900,346,390],
   {id:'kiste',n:'Umzugskiste',r:[448,248,84,72],at:[470,360],d:'open',look:'Eine Umzugskiste. Aufschrift: "Verschiedenes, Leckerli, Verschiedenes 2".',open:()=>RAEUME.neu.kiste(),use:()=>RAEUME.neu.kiste(),take:()=>RAEUME.neu.kiste()},
   {id:'fenstern',n:'Fenster',r:[604,76,110,110],at:[650,354],d:'look',look:'Drüben in der alten Wohnung brennt Licht. Man sieht drei Schatten. Einer fuchtelt. Das ist Lorenzo.'},
   {id:'laptopn',n:'Dennis\' Laptop',if:S=>!!S.f.bolleweg&&!S.f.laptop,r:[520,328,76,30],at:[500,362],dir:1,d:'take',look:'Der Laptop. Warm, leicht behaart, aber ganz.',use:()=>RAEUME.neu.laptop(),take:()=>RAEUME.neu.laptop()},
-  {a:'bolle2',at:[470,362],dir:1,d:'look',look:'Bolle liegt auf Dennis\' Laptop. Er benutzt ihn als Heizkissen.',talk:()=>D(`chris: *flüster* Bolle. Runter. Bitte.
+  {a:'bolle2',at:[470,362],dir:1,d:'look',look:'Happy liegt auf Dennis\' Laptop. Er benutzt ihn als Heizkissen.',talk:()=>D(`chris: *flüster* Happy. Runter. Bitte.
      bolle2: Grmpf.`),take:'Vierzig Kilo Hund, vier Uhr nachts, barfuß. Nein.',items:{leckerli:()=>RAEUME.neu.locken()}},
-  {a:'kruemel2',at:[760,362],dir:-1,d:'look',look:S=>S.f.hose?'Krümel. Beraubt. Er wird das nicht vergessen.':'Krümel schläft auf meiner HOSE. Er hat sich eingerollt wie ein Gürtel.',talk:()=>RAEUME.neu.hose(),take:()=>RAEUME.neu.hose(),items:{leckerli:()=>D(`ich: Er schläft zu tief für Leckerli. Der hier braucht ein WORT.`)}},
+  {a:'kruemel2',at:[760,362],dir:-1,d:'look',look:S=>S.f.hose?'Sunny. Beraubt. Er wird das nicht vergessen.':'Sunny schläft auf meiner HOSE. Er hat sich eingerollt wie ein Gürtel.',talk:()=>RAEUME.neu.hose(),take:()=>RAEUME.neu.hose(),items:{leckerli:()=>D(`ich: Er schläft zu tief für Leckerli. Der hier braucht ein WORT.`)}},
   {id:'tuern',n:'Tür',r:[812,54,118,250],at:[866,354],dir:1,d:'use',exit:1,use:()=>RAEUME.neu.raus()}
  ],
  async anruf(){const f=F();if(f.anruf)return D(`ich: Aufgelegt. Sie hat "sofort" gesagt. In Großbuchstaben.`);f.anruf=1;await D(`gegen: Polizei, Wachtmeisterin Blau. Spreche ich mit Chris?
@@ -875,7 +875,7 @@ neu:{musik:1,walk:[60,900,346,390],
      bolle: WUFF!
      chris: LEISE!
      gegen: ... Lorenzo ...
-     chris: Schlaf weiter. Alles gut.`,{gegen:'Miriam (schläft halb)',bolle:'Bolle'})},
+     chris: Schlaf weiter. Alles gut.`,{gegen:'Miriam (schläft halb)',bolle:'Happy'})},
  async laptop(){const f=F();f.laptop=1;sfx('ding');give('laptop');redraw();await D(`ich: Dennis' Laptop. Vierzig Grad warm. Voller Hundehaare. Wie versprochen: in gutem Zustand.`)},
  async hose(){const f=F();if(f.hose)return D(`kruemel2: Zzzz.`);const a=await choose([['Bitte. Ich habe keine Hose an.',0],['Körbchen!',1],['Dann gehe ich eben ohne.',2]]);if(a==0)return D(`kruemel2: Zzzz.
      ich: Diskutieren bringt nichts. Miriam benutzt immer dieses eine Wort ...`);if(a==2)return D(`ich: Zur Polizei? Ohne Hose? Davon gibt es schon genug Fotos.`);f.hose=1;sfx('plopp');await D(`kruemel2: ... *gähn* ... *rollt zur Seite*
@@ -924,13 +924,13 @@ function tippWG(S){const f=S.f,h=i=>S.inv.includes(i),k=S.scene=='kueche';
   if(!f.aus)return ['Den Brand verhindern','Zieh im Wohnzimmer den Stecker aus der Steckdose.'];if(!f.eisen)return ['Das heiße Bügeleisen wegräumen',h('topflappen')?'Benutze die Topflappen mit dem Bügeleisen.':'In der Küche hängen Topflappen.'];
   if(!f.wein)return ['Opas Wein retten',h('saft')?'Gib Lorenzo den Traubensaft.':'Lorenzo gibt die Flasche nur für eine andere her. Im Kühlschrank steht Traubensaft.'];
   if(!f.voll)return ['Die Spülmaschine anmachen',h('teller')?'Räum das Geschirr in die Spülmaschine.':'Das schmutzige Geschirr steht auf dem Küchentisch.'];return ['Die Spülmaschine anmachen',h('tabs')?'Benutze den Tab mit der Spülmaschine.':'Unter der Spüle liegen die Tabs.'];
- case 13: if(!f.nacht){if(!f.schuhe)return ['Miriams Liste abarbeiten',h('schuh')?'Stell den Schuh ins Regal an der Garderobe.':h('leckerli')?'Gib Bolle das Leckerli.':'Bolle hat einen Schuh. In der Küche steht ein Glas mit Leckerli zum Tauschen.'];if(!f.waesche)return ['Miriams Liste abarbeiten','Sortiere die Wäsche in der Küche: Bunt zu bunt, Wolle von Hand.'];return ['Miriams Liste abarbeiten',f.kommando?'Sag Krümel auf dem Sofa das Wort "Körbchen!".':'Frag Miriam, wie man den Hund vom Sofa bekommt.']}
+ case 13: if(!f.nacht){if(!f.schuhe)return ['Miriams Liste abarbeiten',h('schuh')?'Stell den Schuh ins Regal an der Garderobe.':h('leckerli')?'Gib Happy das Leckerli.':'Happy hat einen Schuh. In der Küche steht ein Glas mit Leckerli zum Tauschen.'];if(!f.waesche)return ['Miriams Liste abarbeiten','Sortiere die Wäsche in der Küche: Bunt zu bunt, Wolle von Hand.'];return ['Miriams Liste abarbeiten',f.kommando?'Sag Sunny auf dem Sofa das Wort "Körbchen!".':'Frag Miriam, wie man den Hund vom Sofa bekommt.']}
   if(!f.hoer)return ['Endlich schlafen','Leg dich aufs Sofa.'];if(!f.geoelt)return ['Endlich schlafen',h('oel')?'Benutze das Öl mit der Schlafzimmertür im Flur.':'Das Bett quietscht. Im Küchenschrank steht Öl.'];if(!f.pappe)return ['Endlich schlafen',h('eierkartons')?'Benutze die Eierkartons mit der Küchenwand zum Schlafzimmer.':'Eierkartons dämpfen Schall. Schau in den Kühlschrank.'];return ['Endlich schlafen','Die Besenkammer im Flur ist klein, dunkel und still.'];
  case 14: if(!f.l1){if(h('matratze'))return ['Die Matratze umziehen',f.gruen?'Trag die Matratze zum Haus gegenüber.':'Drück unten auf der Straße den Knopf an der Ampel.'];return ['Die Matratze umziehen',h('gurt')?'Benutze den Spanngurt mit der Matratze.':'In der Besenkammer liegt ein Spanngurt.']}
   if(!f.l2){if(h('schrankteile'))return ['Den Kleiderschrank umziehen',h('rollbrett')?'Ab über die Straße damit.':'Leih dir das Rollbrett von Herrn Krause. Er freut sich, wenn Lorenzo auszieht.'];return ['Den Kleiderschrank umziehen',h('inbus')?'Benutze den Inbusschlüssel mit dem Kleiderschrank.':'Im Küchenschrank liegt der Inbusschlüssel.']}
   if(!f.sofaDa)return ['Das Sofa samt Lorenzo umziehen',f.duo?'Geh ins Wohnzimmer zum Sofa.':h('leinen')?'Benutze die Hundeleinen mit Lorenzo auf dem Sofa.':'Miriam hat zwei starke Hunde. An der Garderobe im Flur hängen die Leinen.'];return ['Das Sofa samt Lorenzo umziehen','Ab über die Straße zum Haus gegenüber.'];
  case 15: if(S.ctrl=='lorenzo'){if(!f.wach)return ['Wach bleiben',h('kaltkaffee')?'Benutze den Kaffee mit Lorenzo selbst.':h('pulver')?'Benutze das Kaffeepulver mit der Spüle.':'Im Küchenschrank steht noch Kaffeepulver.'];return ['Dennis erwischen',f.dunkel?'Setz dich auf den Campingstuhl und warte.':'Mach das Licht im Wohnzimmer aus.']}
-  if(S.scene=='neu'){if(!f.anruf)return ['Ans Telefon gehen','Benutze das Handy.'];if(!f.laptop)return ['Den Laptop holen',f.bolleweg?'Nimm den Laptop.':h('leckerli')?'Gib Bolle das Leckerli.':'Bolle liegt auf dem Laptop. In der Umzugskiste sind Leckerli.'];if(!f.hose)return ['Eine Hose anziehen','Krümel hört auf ein Wort: "Körbchen!"'];return ['Lorenzo helfen','Geh durch die Tür und über die Straße.']}
+  if(S.scene=='neu'){if(!f.anruf)return ['Ans Telefon gehen','Benutze das Handy.'];if(!f.laptop)return ['Den Laptop holen',f.bolleweg?'Nimm den Laptop.':h('leckerli')?'Gib Happy das Leckerli.':'Happy liegt auf dem Laptop. In der Umzugskiste sind Leckerli.'];if(!f.hose)return ['Eine Hose anziehen','Sunny hört auf ein Wort: "Körbchen!"'];return ['Lorenzo helfen','Geh durch die Tür und über die Straße.']}
   if(f.geklaert)return ['Durchatmen','Stell dich mit Lorenzo ans Balkonfenster.'];if(S.scene!='wohn')return ['Lorenzo helfen','Geh in die alte Wohnung und dort ins Wohnzimmer.'];return ['Den Streit schlichten','Rede mit der Polizistin. Laptop gegen Schlüssel.'];
  default: if(!f.pizza)return ['Die Wohnung ausräumen',h('saecke')?'Benutze die Müllsäcke mit den Pizzakartons.':'In der Besenkammer liegen Müllsäcke.'];if(!f.ordner)return ['Die Wohnung ausräumen','Unter den Pizzakartons lag ein Ordner. Schau hinein.'];if(!f.becken)return ['Die Wohnung ausräumen',h('gabel')?'Benutze die Gabel mit dem Planschbecken.':'Das Planschbecken muss platzen. Im Küchenschrank liegt eine Gabel.'];if(!f.hantel)return ['Die Wohnung ausräumen','Versuch die Hantelbank zu nehmen. Versprich Lorenzo danach die Schrumpelkammer.'];
   if(!f.krweg)return ['Alles in den Container werfen','Herr Krause bewacht unten den Container. Biete ihm etwas zum Behalten an.'];if(!(f.wmuellsack&&f.wbecken&&f.whantel))return ['Alles in den Container werfen','Benutze den Container auf der Straße.'];if(!f.zu)return ['Die Wohnung vorzeigbar machen','Benutze die Zahnpasta mit dem Loch in der Wohnzimmerwand.'];return ['Die Wohnung übergeben','Schau noch einmal ins Wohnzimmer.'];

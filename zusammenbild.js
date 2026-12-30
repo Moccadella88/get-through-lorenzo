@@ -13,7 +13,7 @@ Object.assign(EIGEN,{
 {const L=FIGUREN.lorenzo;
 Object.assign(FIGUREN,{
  krause:{name:'Herr Krause',farbe:'#d9d0a0',haut:'#ecc0a0',haar:'#d5d2cc',frisur:'glatze',alt:1,brille:1,streng:1,brauen:1,oben:'#e6dcc4',weste:'#6d6a3c',unten:'#5a5048',schuh:'#5b3a28',dick:1,h:.94},
- miriam:{name:'Miriam',farbe:'#ff9fc4',haut:'#efbf9f',haar:'#8a4526',frisur:'lang',lacht:1,auge:'#3f7a5a',lippe:'#c4485a',oben:'#e8b23c',unten:'#33507c',schuh:'#d84a5a',dick:.92,h:.97},
+ miriam:{name:'Miriam',farbe:'#ff9fc4',haut:'#efbf9f',haar:'#3f261a',frisur:'lang',lacht:1,auge:'#3f7a5a',lippe:'#c4485a',oben:'#e8b23c',unten:'#33507c',schuh:'#d84a5a',dick:.92,h:.97},
  fabi:{name:'Fabi',farbe:'#ffa45e',haut:'#eab38c',haar:'#c98a3a',frisur:'locken',lacht:1,oben:'#d8483f',unten:'#3b3f55',schuh:'#f0ece0',tshirt:1,dick:1.05,h:1.02},
  florentin:{name:'Florentin',farbe:'#a8f0c8',haut:'#f0c4a4',haar:'#2a1c18',frisur:'scheitel',bart:1,lacht:1,oben:'#e9e2d2',jacke:'#2f6b5a',unten:'#4a3a2c',schuh:'#3a2a20',dick:1.12,h:1.05},
  phil:{name:'Phil',farbe:'#c2b0ff',haut:'#e2a880',haar:'#5b3a20',frisur:'platt',brille:1,lacht:1,oben:'#5a4a9a',unten:'#2f3a4a',schuh:'#e9e4d8',tshirt:1,dick:.9,h:1.08},
@@ -21,10 +21,10 @@ Object.assign(FIGUREN,{
  polizistin:{name:'Wachtmeisterin Blau',farbe:'#9fd0ff',haut:'#c98f68',haar:'#241812',frisur:'muetze',oben:'#27406e',unten:'#1b2a4a',schuh:'#111111',uniform:1,krawatte:'#16233f',dick:1,h:1.02},
  kassiererin:{name:'Kassiererin',farbe:'#ffd0a0',haut:'#efc2a2',haar:'#b8482c',frisur:'dutt',brille:1,alt:1,oben:'#f2ead8',weste:'#c8323c',unten:'#33333c',schuh:'#222222',h:.98},
  chef:{name:'Chef',farbe:'#ffc0a0',haut:'#e8a488',haar:'#6a6a72',frisur:'glatze',bart:1,brauen:1,streng:1,oben:'#e8ecf2',jacke:'#3a3f52',krawatte:'#a8323c',unten:'#2c3040',schuh:'#141414',dick:1.3,h:1.03},
- bolle2:{name:'Bolle',farbe:'#ffd0a0',eigen:'liegt',fell:'#b98a52',fleck:'#5a3a22',band:'#b8323c',dick:1.7,sitzt:1,h:.72},
- kruemel2:{name:'Krümel',farbe:'#f0e6d0',eigen:'liegt',fell:'#e6dcc8',fleck:'#8a7a68',band:'#2f8f86',dick:1.7,sitzt:1,h:.5},
- bolle:{name:'Bolle',farbe:'#ffd0a0',eigen:'wauwau',fell:'#b98a52',fleck:'#5a3a22',band:'#b8323c',dick:1.7,h:.72},
- kruemel:{name:'Krümel',farbe:'#f0e6d0',eigen:'wauwau',fell:'#e6dcc8',fleck:'#8a7a68',band:'#2f8f86',dick:1.7,h:.44},
+ bolle2:{name:'Happy',farbe:'#ffd0a0',eigen:'liegt',fell:'#b98a52',fleck:'#5a3a22',band:'#b8323c',dick:1.7,sitzt:1,h:.72},
+ kruemel2:{name:'Sunny',farbe:'#f0e6d0',eigen:'liegt',fell:'#e6dcc8',fleck:'#8a7a68',band:'#2f8f86',dick:1.7,sitzt:1,h:.5},
+ bolle:{name:'Happy',farbe:'#ffd0a0',eigen:'wauwau',fell:'#b98a52',fleck:'#5a3a22',band:'#b8323c',dick:1.7,h:.72},
+ kruemel:{name:'Sunny',farbe:'#f0e6d0',eigen:'wauwau',fell:'#e6dcc8',fleck:'#8a7a68',band:'#2f8f86',dick:1.7,h:.44},
  lorenzos:{...L,sitzt:1,ohneper:1},
  lorenzob:{...L,eigen:'boden',sitzt:1,ohneper:1},
  gegen:{name:'Stimme',farbe:'#ffe9c0',unsichtbar:1}
@@ -193,7 +193,7 @@ markt:S=>{const f=S.f,l=[];
  l.push(vorne('<path d="M0 400v-40h66v40zM880 400l8-44h60v44z"/>'));return l},
 kassem:S=>[{y:332,s:P('M300 316h330l40 24H340Z',N,'opacity=".35"')+P('M296 250H624V324H304Z','#d8dee2',O)+P('M296 262H624V274H296Z','#d8353c')+P('M296 236L512 232V252H296Z','#22262e',O)+mehr(9,i=>P(`M${306+i*23} 236l-3 15`,'none','stroke="#5a6068" stroke-width="2"'))+R(516,206,60,40,'#2a2f3a',O)+R(522,211,48,26,'#8be8c0')+T(546,228,12,S.f.milch&&S.f.klop&&S.f.gurke?'19,47':'0,00','#123a2c')+P('M424 230h34v6h-34z','#7a4a2a',O)+P('M428 230q2-26 13-26t13 26z','#e9c04a',O)+`<circle cx="441" cy="202" r="3.500" fill="#b8323c"/>`+mehr(3,i=>R(332+i*24,218-i%2*6,16,18+i%2*6,['#fff','#6aa84f','#d8483f'][i],O))},vorne('<path d="M0 400v-44h50v44zM884 400v-50h56v50z"/>')],
 buero:S=>[{y:332,s:P('M336 316h230l40 22H372Z',N,'opacity=".35"')+P('M346 262h16v62h-16zM542 262h16v62h-16zM346 262h70v46h-70z','#7a5a3c',O)+P('M330 246L570 240L576 262L326 266Z','#a5805a',O)+R(480,186,72,50,'#22262e',O)+R(486,191,60,38,'#cfe0f0')+P('M510 236h12v8h-12z','#22262e')+P('M404 232q26-12 54 0l4 14h-62z','#b8323c',O)+P('M402 226q30-18 58 0v8h-14v-6h-30v6h-14z','#8b1f1f',O)+mehr(6,i=>R(342+(i%2)*3,236-i*6,42,5,i%2?'#fff':'#e6e0d0',O))+mehr(3,i=>R(556-i*2,232-i*5,18,4,'#fff',O))},vorne('<path d="M0 400v-56q26-20 56 0v56zM878 400v-40h62v40z"/>')],
-neu:S=>[{y:334,s:P('M150 320h256l30 18H180Z',N,'opacity=".4"')+P('M144 200h16v124h-16zM396 240h12v84h-12z','#7a4a2a',O)+P('M156 268H400V312H156Z','#7a4a2a',O)+P('M160 246h84v26h-84z','#fff',O)+P('M164 262q-2-40 38-40 34 2 32 34l-6 14h-54z','#8a4526',O)+P('M182 252q-2-24 22-24 24 2 22 24-2 16-22 18-20-2-22-18z','#efbf9f',O)+P('M182 246q4-20 24-20 18 0 20 16-16-2-22-10-6 12-22 14z','#8a4526')+strich('M190 250q4 4 9 0M208 250q4 4 9 0','#5a2a1a',2)+strich('M198 261q6 4 12 0','#c4485a',2.6)+P('M222 256Q310 222 398 250L402 302Q310 314 220 298Z','#a84a6a',O)+P('M240 276Q320 252 400 274','none','stroke="#ffd0e0" stroke-width="4" opacity=".5"')+T(252,216,17,'Zzz','#cfd6ff')},
+neu:S=>[{y:334,s:P('M150 320h256l30 18H180Z',N,'opacity=".4"')+P('M144 200h16v124h-16zM396 240h12v84h-12z','#7a4a2a',O)+P('M156 268H400V312H156Z','#7a4a2a',O)+P('M160 246h84v26h-84z','#fff',O)+P('M164 262q-2-40 38-40 34 2 32 34l-6 14h-54z','#3f261a',O)+P('M182 252q-2-24 22-24 24 2 22 24-2 16-22 18-20-2-22-18z','#efbf9f',O)+P('M182 246q4-20 24-20 18 0 20 16-16-2-22-10-6 12-22 14z','#3f261a')+strich('M190 250q4 4 9 0M208 250q4 4 9 0','#5a2a1a',2)+strich('M198 261q6 4 12 0','#c4485a',2.6)+P('M222 256Q310 222 398 250L402 302Q310 314 220 298Z','#a84a6a',O)+P('M240 276Q320 252 400 274','none','stroke="#ffd0e0" stroke-width="4" opacity=".5"')+T(252,216,17,'Zzz','#cfd6ff')},
  {y:330,s:R(410,246,38,8,'#8a5a34',O)+P('M414 254h6v56h-6zM438 254h6v56h-6z','#7a4a2a',O)+P('M422 226h28l-3 20h-28z','#14141c',O)+(S.f.anruf?'':licht('M404 206h60l6 44h-72z','#7fe3ff',.5))},{y:338,s:kiste(450,254,80,68,'Leckerli')},
  ...(S.f.laptop?[]:[{y:351,s:P('M518 346h76l8 10h-90z','#5a6068',O)+P('M524 344h64l2 5h-68z','#2a2f3a',O)}]),...(S.f.hose?[]:[{y:351,s:P('M664 350q30-14 72 0l6 9h-84z','#3f6390',O)}]),{y:326,s:kiste(724,250,62,54)+kiste(730,204,50,46)},nachtD(.3),vorne('<path d="M0 400v-52h70v52zM10 348v-34h46v34zM880 400v-46h60v46z"/>')]
 });

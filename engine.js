@@ -18,7 +18,7 @@ function bild(id){const o={...FIGUREN[id],...(KLEID[id]?.(S)||{})};
  return `<g transform="scale(${o.h||1})">${dummy({...o,id})}</g>`}
 function mk(id,x,y,dir){const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','akteur');el.innerHTML=`<ellipse cx="4" cy="0" rx="${44*(FIGUREN[id].dick||1)}" ry="10" fill="url(#fussschatten)"/><g class="dreh">${bild(id)}</g>`;
  const a={id,x,y,dir:dir||1,el};layer.append(el);acts[id]=a;pos(a);haarZeigen();return a}
-function pos(a){a.el.setAttribute('transform',`translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`);a.el.querySelector('.dreh').setAttribute('transform',`scale(${a.dir} 1)`);a.el.dataset.y=a.y}
+function pos(a){a.el.setAttribute('transform',`translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`);a.el.querySelector('.dreh').setAttribute('transform',`scale(${a.dir} 1)`);a.el.dataset.y=a.y;a.el.classList.toggle('links',a.dir<0)}
 function sort(){const k=[...layer.children];const s=k.slice().sort((a,b)=>a.dataset.y-b.dataset.y);if(s.some((e,i)=>e!==k[i]))layer.append(...s)}
 function haarZeigen(){document.querySelectorAll('.opawein').forEach(e=>e.style.display=S.f.wein?'none':'');farbenEintragen();const b=acts.lorenzo?.el.querySelector('.peruecke');if(b)b.style.display=S.ch>7?'none':(S.ch==1?S.f.haaran:S.ch<7&&!S.f.ohnehaar)?'':'none'}
 const me=()=>acts[S.ctrl];
