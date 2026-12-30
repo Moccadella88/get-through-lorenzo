@@ -16,7 +16,7 @@ const tanz=(l,an=1)=>Spiel.tanz(l,an);
 
 Object.assign(RAEUME,{
 planung:{musik:3,walk:[60,900,346,390],
- cast:S=>[{id:'miriam',x:640,y:350,dir:-1}].concat(S.f.cat==1?[{id:'caterer',x:790,y:352,dir:-1}]:[]),
+ cast:S=>[{id:'miriam',x:640,y:350,dir:-1}].concat(S.f.cat==1?[{id:'caterer',x:852,y:352,dir:-1}]:[]),
  async enter(){const f=F();if(f.i1)return;f.i1=1;await card(17);await D(`miriam: Chris. Wir müssen reden.
    chris: Was habe ich gemacht?
    miriam: Das hier. *zeigt auf ihren Bauch*
@@ -34,7 +34,7 @@ planung:{musik:3,walk:[60,900,346,390],
   {id:'anlage',n:'Stereoanlage',r:[706,176,76,38],at:[740,356],d:'use',look:'Unsere Stereoanlage. Auf dem Stapel daneben: drei Demo-CDs.',...alle(()=>RAEUME.planung.anhoeren())},
   {a:'miriam',at:[560,362],dir:1,d:'talk',look:'Miriam. Schwanger, wunderschön und bewaffnet mit einem Textmarker.',talk:()=>RAEUME.planung.miriam(),items:{gurkenglas:()=>D(`miriam: Gurken! ... Nein, warte. Da fehlt etwas. Etwas Süßes.`),schoko:()=>D(`miriam: Woher hast du DIE? ... Egal. Da fehlt etwas Saures.`),gurkenschoko:()=>D(`miriam: *mampf* Oh. OH. Das ist es! Das muss aufs BUFFET!
     chris: Ich sage es dem Caterer. Er wird weinen.`)}},
-  ...wenn(17,[{a:'caterer',at:[710,364],dir:1,d:'talk',look:'Herr Häppchen. Er serviert Portionen, die man nur mit Lupe findet.',talk:()=>D(`caterer: Ich schlage ein Schäumchen an Nichts vor. Neunzig Euro pro Person.
+  ...wenn(17,[{a:'caterer',at:[780,366],dir:1,d:'talk',look:'Herr Häppchen. Er serviert Portionen, die man nur mit Lupe findet.',talk:()=>D(`caterer: Ich schlage ein Schäumchen an Nichts vor. Neunzig Euro pro Person.
      miriam: Und was ist das GERICHT?
      caterer: Das war es schon.
      ich: Ich muss ihm zeigen, was Miriam wirklich essen will.`),items:{gurkenglas:()=>D(`caterer: Eine Gurke? Allein? Wie traurig.`),schoko:()=>D(`caterer: Schokolade. Ich habe gegähnt, bevor Sie sie ausgepackt haben.`),gurkenschoko:()=>RAEUME.planung.caterer()}}])
@@ -47,7 +47,7 @@ planung:{musik:3,walk:[60,900,346,390],
   if(!f.termin){sfx('ring');await wait(500);await D(`saalfeld: Schützenhaus, Saalfeld. Wir sind bis 2031 ausgebucht.`,{saalfeld:'Frau Saalfeld (am Telefon)'});await wahlbis(['Meine Frau ist schwanger. 2031 geht das Kind zur Schule.','Und wenn ich ganz lieb frage?','Dann nehmen wir das Schloss.'],[`saalfeld: ... Schwanger? Ach, wie SCHÖN! Kommen Sie vorbei, ich finde einen Samstag!`,`saalfeld: Dann sage ich ganz lieb Nein.`,`saalfeld: Grüßen Sie die Schwäne. Der linke beißt.`],0);f.termin=1;return D(`ich: Wir haben einen Besichtigungstermin! Also los.`)}
   if(!f.loc)return D(`ich: Frau Saalfeld wartet schon. Zur Tür raus und hin.`);
   if(!f.cat){f.cat=1;sfx('ring');await wait(500);await D(`chris: Hallo, Herr Häppchen? Wir brauchen Essen. Für eine Hochzeit.
-    gegen: Ich bin bereits unterwegs. Ich habe Ihren Hunger GESPÜRT.`,{gegen:'Herr Häppchen (am Telefon)'});put('caterer',90,352,1);await walk('caterer',790,352);return D(`caterer: Guten Tag. Ich koche nicht. Ich ERZÄHLE mit Zutaten.
+    gegen: Ich bin bereits unterwegs. Ich habe Ihren Hunger GESPÜRT.`,{gegen:'Herr Häppchen (am Telefon)'});put('caterer',90,352,1);await walk('caterer',852,352);return D(`caterer: Guten Tag. Ich koche nicht. Ich ERZÄHLE mit Zutaten.
     miriam: Ich will einfach etwas, das schmeckt. Sauer. Und süß. Gleichzeitig.`)}
   return D(`ich: Alle angerufen, die ich anrufen wollte. Und zwei, die ich nicht anrufen wollte.`)},
  async caterer(){const f=F();drop('gurkenschoko');f.cat=2;sfx('ding');await D(`caterer: Saure Gurke ... in SCHOKOLADE? Das ist barbarisch. Das ist ... *kau* ... das ist GENIAL!
@@ -82,9 +82,9 @@ planung:{musik:3,walk:[60,900,346,390],
 saal:{musik:3,walk:[60,900,346,390],
  cast:S=>{const f=S.f,dj={id:'dj',x:495,y:302,dir:1};switch(S.ch){
   case 17:return [{id:'saalfeld',x:560,y:350,dir:-1}];
-  case 18:return [dj,{id:'gisela',x:240,y:350,dir:1},{id:'papa',x:350,y:348,dir:1},{id:'miriam',x:600,y:352,dir:-1}];
+  case 18:return [dj,{id:'gisela',x:128,y:350,dir:1},{id:'papa',x:350,y:348,dir:1},{id:'miriam',x:600,y:352,dir:-1}];
   case 20:return [dj,{id:'chris',x:610,y:350,dir:1},{id:'miriam',x:700,y:352,dir:-1},{id:'gisela',x:150,y:350,dir:1},{id:'hachi',x:365,y:348,dir:1},{id:'tobi',x:435,y:350,dir:-1}];
-  case 21:return [dj,{id:'miriam',x:590,y:354,dir:-1},{id:'lorenzo',x:260,y:350,dir:1},{id:'gisela',x:700,y:350,dir:-1}];
+  case 21:return [dj,{id:'miriam',x:590,y:354,dir:-1},{id:'lorenzo',x:128,y:350,dir:1},{id:'gisela',x:748,y:350,dir:-1}];
   case 22:return [dj,{id:'chris',x:440,y:352,dir:1},{id:'lorenzo',x:350,y:352,dir:1},{id:'ronny',x:220,y:350,dir:1},{id:'tobi',x:660,y:350,dir:1}];
   case 23:return [dj,{id:'fabi',x:560,y:352,dir:-1},{id:'phil',x:765,y:352,dir:-1},{id:'miriam',x:330,y:350,dir:1},{id:'lorenzo',x:230,y:352,dir:1}];
   case 24:return [{id:'miriam',x:560,y:350,dir:-1},{id:'lorenzo',x:300,y:352,dir:1},{id:'gisela',x:200,y:350,dir:1},{id:'phil',x:660,y:352,dir:-1},{id:'fabi',x:750,y:352,dir:-1}];
@@ -140,7 +140,7 @@ saal:{musik:3,walk:[60,900,346,390],
   ...wenn(17,[{id:'boden',n:'Tanzfläche',r:[330,310,280,40],at:[450,364],d:'look',look:'Parkett. Alt, aber eben. Auf diesem Boden wird niemals jemand bügeln.',use:()=>RAEUME.saal.probe()},
    {a:'saalfeld',at:[470,360],dir:1,d:'talk',look:'Frau Saalfeld. Sie vermietet diesen Saal seit vierzig Jahren und hat jede Polonaise überlebt.',talk:()=>RAEUME.saal.mieten()}]),
   ...wenn(18,[
-   {a:'gisela',at:[300,362],dir:-1,d:'talk',look:'Tante Gisela. Von ihr stammen die Topflappen mit den Hühnern. Und eine Rede mit siebenundvierzig Seiten.',talk:()=>RAEUME.saal.gisela18(),items:{taschentuch:()=>D(`gisela: Ich weine erst auf Seite dreißig.`),brille:()=>RAEUME.saal.gisela18(1)}},
+   {a:'gisela',at:[205,364],dir:-1,d:'talk',look:'Tante Gisela. Von ihr stammen die Topflappen mit den Hühnern. Und eine Rede mit siebenundvierzig Seiten.',talk:()=>RAEUME.saal.gisela18(),items:{taschentuch:()=>D(`gisela: Ich weine erst auf Seite dreißig.`),brille:()=>RAEUME.saal.gisela18(1)}},
    {a:'papa',at:[420,362],dir:-1,d:'talk',look:'Miriams Vater. Ein Baum von einem Mann. Der Baum weint seit dem Standesamt.',talk:()=>D(F().papa?`papa: Pass gut auf sie auf, Junge. Sonst komme ich mit dem Traktor.`:`papa: *SCHNIEF* Mein kleines Mädchen ...
      chris: Er sitzt auf dem Tortenmesser. Und er steht erst auf, wenn er etwas zum Schnäuzen hat.`),items:{taschentuch:()=>RAEUME.saal.papa()}},
    {a:'miriam',at:[530,362],dir:1,d:'talk',look:'Miriam. Meine FRAU. Ich sage das jetzt den ganzen Abend.',talk:()=>D(F().rede?`miriam: Die Torte noch, dann kann getanzt werden!`:`miriam: Gisela ist erst auf Seite vier. Da geht es noch um deine Geburt.
@@ -160,10 +160,10 @@ saal:{musik:3,walk:[60,900,346,390],
   ...wenn(21,[
    {a:'dj',at:[495,358],d:'talk',look:'DJ Rüdiger. Er hat den Walzer schon aufgelegt.',talk:()=>RAEUME.saal.dj(),items:{salsacd:()=>RAEUME.saal.salsacd()}},
    {a:'miriam',at:[520,364],dir:1,d:'talk',look:'Miriam. Meine FRAU. Sie sieht aus, als hätte sie ein Geheimnis. Und ein Baby.',talk:()=>RAEUME.saal.hochzeitstanz()},
-   {a:'lorenzo',at:[330,364],dir:-1,d:'talk',look:'Lorenzo. Ein Bein in Servietten, das Herz auf der Tanzfläche.',talk:()=>D(`lorenzo: Warum tuschelt ihr die ganze Zeit?
+   {a:'lorenzo',at:[205,366],dir:-1,d:'talk',look:'Lorenzo. Ein Bein in Servietten, das Herz auf der Tanzfläche.',talk:()=>D(`lorenzo: Warum tuschelt ihr die ganze Zeit?
      chris: Wir ... sprechen über Steuern.
      lorenzo: ROMANTISCH.`),items:{rose:()=>D(`lorenzo: Für MICH? Chris, du bist verheiratet!`)}},
-   {a:'gisela',at:[770,364],dir:-1,d:'talk',look:'Tante Gisela. Ihre Ohren sind besser als jedes Mikrofon.',talk:()=>RAEUME.saal.gisela21(),items:{schokogurke:()=>RAEUME.saal.gisela21(1)}}]),
+   {a:'gisela',at:[670,366],dir:1,d:'talk',look:'Tante Gisela. Ihre Ohren sind besser als jedes Mikrofon.',talk:()=>RAEUME.saal.gisela21(),items:{schokogurke:()=>RAEUME.saal.gisela21(1)}}]),
   ...wenn(22,[
    {a:'chris',at:[500,364],dir:-1,d:'talk',look:'Mein Mann. Er versucht gerade, einer Kerze die Hand zu geben.',talk:()=>RAEUME.saal.chris22(),items:{wasser:()=>D(`chris: Wasser? Ist das das Zeug, mit dem man DUSCHT?
      miriam: Trinken.
@@ -444,7 +444,7 @@ foyer:{musik:3,walk:[60,900,346,390],
  async bowle(mit){const f=F();if(f.korken)return D(`ich: Mehr hole ich da nicht raus. Da unten hat etwas geblinzelt.`);if(!has('kelle'))return D(`ich: Mit der Hand da rein? In DIESEM Kleid? Ich brauche die Kelle. Die hat Ingo.`);if(!f.fragk)return D(`ich: Eine Kelle Bowle? Für mich nur zum Anschauen. Das Baby fährt mit.`);drop('kelle');f.korken=1;sfx('schluck');give('korkenzieher');await D(`ich: Eine Erdbeere ... noch eine Erdbeere ... eine KRAWATTE ... und der Korkenzieher!`)}
 },
 kegel:{musik:2,walk:[60,900,346,390],
- cast:S=>{switch(S.ch){case 19:return S.f.bruch?[{id:'robin',x:850,y:356,dir:-1},{id:'gisela',x:560,y:352,dir:-1}]:[{id:'robin',x:850,y:356,dir:-1},{id:'chris',x:270,y:350,dir:1}];case 22:return S.f.schl3?[{id:'robin',x:300,y:350,dir:1}]:[{id:'robin',x:300,y:350,dir:1},{id:'rene',x:640,y:352,dir:-1}];default:return []}},
+ cast:S=>{switch(S.ch){case 19:return S.f.bruch?[{id:'robin',x:850,y:356,dir:-1},{id:'gisela',x:560,y:352,dir:-1}]:[{id:'robin',x:850,y:356,dir:-1},{id:'chris',x:336,y:350,dir:1}];case 22:return S.f.schl3?[{id:'robin',x:300,y:350,dir:1}]:[{id:'robin',x:300,y:350,dir:1},{id:'rene',x:640,y:352,dir:-1}];default:return []}},
  async enter(){const f=F();if(S_().ch==19&&!f.i1){f.i1=1;await card(19);await D(`lorenzo: EINE KEGELBAHN! AUF EINER HOCHZEIT! Chris, das ist der schönste Tag DEINES Lebens!
     chris: Eine Runde. Dann zurück auf die Tanzfläche. Wir haben noch unser Lied.
     robin: Moment! Wer kegeln will, braucht eine Kugel, saubere Finger und eine Bahn, die FUNKTIONIERT.
@@ -458,7 +458,7 @@ kegel:{musik:2,walk:[60,900,346,390],
   {id:'staender',n:'Billardqueues',r:[738,100,54,150],at:[740,354],dir:1,d:'take',look:'Drei Billardqueues. Der Billardtisch wurde 1988 gestohlen. Die Queues warten noch.',...alle(()=>RAEUME.kegel.queue())},
   {id:'tresen',n:'Kleiner Tresen',r:[160,218,140,82],at:[240,358],d:'look',look:'Ein Tresen mit Servietten, Zahnstochern und einer Schale Erdnüsse von 1993.',...alle(()=>RAEUME.kegel.tresen())},
   ...wenn(19,[{a:'robin',at:[785,366],dir:1,d:'talk',look:'Robin. Heute Abend Kegelkönig. Mit Krone aus Bierdeckeln.',talk:()=>RAEUME.kegel.robin()},
-   {a:'chris',at:[340,364],dir:-1,d:'talk',look:'Chris im Anzug. Er sieht aus wie ein Erwachsener.',talk:()=>D(`lorenzo: Zeig mir, wie man die Kugel hält!
+   {a:'chris',at:[406,366],dir:-1,d:'talk',look:'Chris im Anzug. Er sieht aus wie ein Erwachsener.',talk:()=>D(`lorenzo: Zeig mir, wie man die Kugel hält!
      chris: So. Finger rein, locker schwingen, LOSLASSEN. Das Loslassen ist wichtig.
      lorenzo: Loslassen war noch nie meine Stärke.`)},
    {a:'gisela',at:[480,366],dir:1,d:'talk',look:'Tante Gisela. Sie war 1962 zwei Wochen Krankenschwester. Bis zum Vorfall.',talk:()=>RAEUME.kegel.schiene(),items:{servietten:()=>RAEUME.kegel.schiene(),loeffelh:()=>RAEUME.kegel.schiene()}}]),
@@ -507,7 +507,7 @@ kegel:{musik:2,walk:[60,900,346,390],
     ich: Miriam darf nie erfahren, dass er in Brunhilde steckte.`)}
 },
 hotel:{musik:1,walk:[60,900,346,390],
- cast:S=>[{id:'miriam',x:210,y:352,dir:1}],
+ cast:S=>[{id:'miriam',x:120,y:352,dir:1}],
  async enter(){const f=F();if(f.i1)return;f.i1=1;await card(25);await D(`chris: So, Frau Ehefrau. Unser Hotelzimmer. Unsere Hochzeitsnacht.
    miriam: Trägst du mich über die Schwelle?
    chris: Uns drei? HNNNGH ... geschafft! Und jetzt ... LICHT!`);sfx('tasten');await wait(500);await D(`miriam: ...
@@ -527,7 +527,7 @@ hotel:{musik:1,walk:[60,900,346,390],
   {id:'betth',n:'Bett',if:S=>!!S.f.netz,r:[600,196,220,126],at:[590,364],dir:1,d:'use',look:'Das Bett. Es existiert WIRKLICH.',use:()=>RAEUME.hotel.bett()},
   {id:'bild',n:'Gemälde',r:[384,78,80,64],at:S=>S.f.becher?[420,358]:[320,364],d:'look',look:'Ein röhrender Hirsch. Hinter ihm tickt es nicht. Ich habe gelauscht.'},
   {id:'minibar',n:'Minibar',r:[154,222,80,76],at:[200,356],d:'open',look:'Die Minibar. Eine Erdnuss: neun Euro.',...alle(()=>RAEUME.hotel.minibar())},
-  {a:'miriam',at:[290,364],dir:-1,d:'talk',look:'Miriam. Meine FRAU. Müde, glücklich, barfuß. Und sehr entschlossen, dieses Bett zu erreichen.',talk:()=>RAEUME.hotel.miriam()}
+  {a:'miriam',at:[196,366],dir:-1,d:'talk',look:'Miriam. Meine FRAU. Müde, glücklich, barfuß. Und sehr entschlossen, dieses Bett zu erreichen.',talk:()=>RAEUME.hotel.miriam()}
  ],
  async schild(){const f=F();if(f.schildda)return D(`ich: Zu. Und das bleibt so bis Mittag.`);f.schildda=1;sfx('tasten');await D(`ich: "Bitte nicht stören." Raus damit.
    gegen: Nacht, ihr drei! *kicher*

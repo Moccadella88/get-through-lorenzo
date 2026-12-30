@@ -105,7 +105,9 @@ const dn=i=>tr(DINGE[i].n);
 const SATZ={de:{geh:z=>`Gehe: ${z}`,look:z=>`Schau ${z} an`,talk:z=>`Rede mit ${z}`,take:z=>`Nimm ${z}`,use:z=>`Benutze ${z}`,open:z=>`Öffne ${z}`,give:()=>'Gib ...',mit:(a,b)=>`Benutze ${a} mit ${b}`,an:(a,b)=>`Gib ${a} an ${b}`,ziel:z=>`Ziel: ${z}`,hoert:z=>`${z} hört mir zu. Das ist mehr, als ich gewohnt bin.`},
  en:{geh:z=>`Go: ${z}`,look:z=>`Look at ${z}`,talk:z=>`Talk to ${z}`,take:z=>`Pick up ${z}`,use:z=>`Use ${z}`,open:z=>`Open ${z}`,give:()=>'Give ...',mit:(a,b)=>`Use ${a} with ${b}`,an:(a,b)=>`Give ${a} to ${b}`,ziel:z=>`Goal: ${z}`,hoert:z=>`${z}: listening to me. That's more than I'm used to.`}};
 const spots=()=>raum().hs.filter(h=>(!h.if||h.if(S))&&rect(h));
-function treffer(x,y){let best=null,bs=1e9;for(const h of spots()){const[a,b,w,g]=rect(h),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-g),d=Math.hypot(dx,dy);if(d>12/Math.min(1,scale))continue;const s=h.a==='lorenzo'&&S.f.duo&&verb!=='talk'&&verb!=='look'&&!(item&&h.items?.[item])?1e8+d:d*1e4+w*g*(h.a?.4:1)+(h.a?(350-acts[h.a].y)*30:0);if(s<bs){bs=s;best=h}}
+const schilder=[];
+function treffer(x,y){if(zeigen&&S&&!titel)for(const q of schilder.slice().reverse())if(Math.abs(x-q.x)<q.w&&Math.abs(y-q.y)<q.g&&spots().includes(q.h))return q.h;
+ let best=null,bs=1e9;for(const h of spots()){const[a,b,w,g]=rect(h),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-g),d=Math.hypot(dx,dy);if(d>12/Math.min(1,scale))continue;const s=h.a==='lorenzo'&&S.f.duo&&verb!=='talk'&&verb!=='look'&&!(item&&h.items?.[item])?1e8+d:d*1e4+w*g*(h.a?.4:1)+(h.a?(350-acts[h.a].y)*30:0);if(s<bs){bs=s;best=h}}
  if(item||verb==='look'){const a=me(),d=Math.abs(x-a.x)<34&&y>a.y-205&&y<a.y+4;if(d&&!(item&&best?.items?.[item])&&(!best||bs>14000*.45))return{ich:1,n:'sich selbst'}}
  return best}
 function tun(h){const v=verb,it=item;verb=null;item=null;
@@ -132,8 +134,8 @@ function ui(keep){document.body.classList.toggle('szene',busy&&!wahl);document.b
  $('#skip').hidden=!busy||!!wahl;if(!S)return;
  const inv=$('#inv');inv.replaceChildren(...S.inv.map(i=>{const b=document.createElement('button');b.dataset.i=i;b.title=dn(i);b.setAttribute('aria-label',dn(i));b.setAttribute('aria-pressed',item===i);b.innerHTML=`<svg viewBox="0 0 48 48">${DINGE[i].i}</svg>`;b.onclick=()=>dingKlick(i);b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!busy)satz.textContent=item&&item!==i?SATZ[sprache].mit(dn(item),dn(i)):verb==='look'?SATZ[sprache].look(dn(i)):dn(i)};return b}));
  if(!keep)satz.textContent=busy?'':item?satzText(null):verb?tr(VERBEN.find(v=>v[0]===verb)[1])+' ...':SATZ[sprache].ziel(tr(tipp(S)[0]))}
-function marken(){const m=$('#marken');if(!m)return;m.replaceChildren();if(!zeigen||!S||titel)return;
- for(const h of spots()){const[x,y,w,g]=rect(h),e=document.createElement('span');e.textContent=nm(h);e.style.left=(x+w/2)*scale+'px';e.style.top=Math.max(26,Math.min(H-20,y+g/2))*scale+'px';m.append(e)}}
+function marken(){const m=$('#marken');if(!m)return;m.replaceChildren();schilder.length=0;if(!zeigen||!S||titel)return;
+ for(const h of spots()){const[x,y,w,g]=rect(h),e=document.createElement('span');e.textContent=nm(h);e.style.left=(x+w/2)*scale+'px';e.style.top=Math.max(26,Math.min(H-20,y+g/2))*scale+'px';m.append(e);schilder.push({h,x:x+w/2,y:Math.max(26,Math.min(H-20,y+g/2)),w:e.offsetWidth/2/scale,g:e.offsetHeight/2/scale})}}
 function schwips(n){const da=S?.scene==='kneipe'||[22,26,29].includes(S?.ch)||S?.scene==='clubhaus';view.style.setProperty('--sw',da?n*(S.ch>7?.2:.45)+'deg':'0deg');view.classList.toggle('schwankt',da&&n>1)}
 function tanz(l,an){for(const id of l){const e=acts[id]?.el;e?.classList.toggle('tanzt',an==1);e?.classList.toggle('walzer',an==2);e?.classList.toggle('faellt',an==3);e?.classList.toggle('schunkelt',an==4)}}
 function neu(id){const e=acts[id]?.el;if(e){e.querySelector('.dreh').innerHTML=bild(id);farbenEintragen()}}
