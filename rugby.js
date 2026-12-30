@@ -23,11 +23,14 @@ platz:{musik:4,walk:[60,900,346,390],
    chris: Hey! Bist du der Neue?
    lorenzo: Ich bin Lorenzo. Ich bin wegen der dritten Halbzeit hier.
    chris: *wischt sich eine Träne weg* Ich bin Chris. Ich glaube, wir werden Freunde.
-   chris: Unter den Tackle-Säcken liegt ein Kasten Bier. Aber er ist warm, er ist zu, und da drüben steht ALAN.`)}
-  if(c==27){await card(27);await D(`alan: HERRSCHAFTEN! Wer von euch riecht nach BIER?
+   chris: Unter den Tackle-Säcken liegt ein Kasten Bier. Aber er ist warm, er ist zu, und da drüben steht ALAN.
+   lorenzo: Hat der was gegen Bier?
+   chris: Alan ist AUSTRALIER. Er hat was gegen Bier, das ANDERE trinken.`)}
+  if(c==27){await card(27);await D(`alan: G'DAY, HERRSCHAFTEN! Wer von euch riecht hier nach BIER?
    chris: Das ist mein Aftershave.
    lorenzo: Meins auch. Wir teilen uns eine Flasche.
-   alan: Drei Übungen! PASSEN! TACKELN! GEDRÄNGE! Vorher geht hier KEINER duschen!
+   alan: Ein KASTEN Bier! Und KEINER sagt dem Trainer Bescheid! In Australien ist das FAHNENFLUCHT!
+   alan: Zur Strafe drei Übungen! PASSEN! TACKELN! GEDRÄNGE! Vorher geht hier KEINER duschen!
    lorenzo: Ich dusche auch gern ungeübt.`)}
   if(c==30){await card(30);await D(`chris: Sieben Uhr. Die Sonne ist so LAUT.
    lorenzo: Jemand hat meine Zunge gegen einen Teppich getauscht.
@@ -46,7 +49,7 @@ platz:{musik:4,walk:[60,900,346,390],
   ...wenn(26,[
    {id:'kasten',n:'Tackle-Säcke mit Geheimnis',r:[530,250,120,72],at:[560,364],d:'open',look:'Drei Tackle-Säcke. Darunter klirrt es verdächtig.',...alle(()=>RAEUME.platz.kasten()),items:{eisbeutel:()=>RAEUME.platz.kuehlen(),stollen:()=>RAEUME.platz.kasten()}},
    {a:'chris',at:[400,362],dir:1,d:'talk',look:'Chris. Bart, Bauch, breites Grinsen. Ich vertraue ihm sofort.',talk:()=>RAEUME.platz.chris26()},
-   {a:'alan',at:[710,364],dir:1,d:'talk',look:'Alan, der Trainer. Seine Waden haben eigene Waden.',talk:()=>RAEUME.platz.alan26(),items:{klemmbrett:()=>RAEUME.platz.ablenken()}}]),
+   {a:'alan',at:[710,364],dir:1,d:'talk',look:'Alan, der Trainer. Australier. Cowboyhut, Lederjacke, kurze Hose. Oben Winter, unten Sommer.',talk:()=>RAEUME.platz.alan26(),items:{klemmbrett:()=>RAEUME.platz.ablenken()}}]),
   ...wenn(27,[
    {id:'ballh',n:'Platter Rugbyball',if:S=>!S.f.ball,r:[448,318,58,30],at:[480,372],d:'take',look:'Ein Rugbyball. So platt wie Lorenzos Motivation.',...alle(hol('ballplatt','ball',`ich: Er macht ein Geräusch wie Tante Gisela auf der Treppe.`,`ich: Habe ich schon.`))},
    {id:'sack',n:'Tackle-Sack',r:[170,170,66,156],at:[270,364],dir:-1,d:'use',look:S=>S.f.schild?'Jetzt trägt er ein Schild: "Fahrkartenkontrolle". Ich hasse ihn auch.':'Ein Tackle-Sack. Lorenzo sagt, er sehe traurig aus.',use:()=>RAEUME.platz.tackle(),items:{kontrollschild:()=>RAEUME.platz.tackle(1)}},
@@ -54,7 +57,7 @@ platz:{musik:4,walk:[60,900,346,390],
    {a:'lorenzo',at:[400,366],dir:-1,d:'talk',look:'Lorenzo in kurzen Hosen. Die Hose bereut es.',talk:()=>D(F().pass?`lorenzo: Ich bin ein NATURTALENT, Chris!`:`lorenzo: Wo ist vorne?
      chris: Egal. Man darf sowieso nur nach hinten passen.
      lorenzo: Endlich ein Sport, der mich versteht.`),items:{ballplatt:()=>D(`lorenzo: Das ist kein Ball. Das ist ein Pfannkuchen.`),ballvoll:()=>RAEUME.platz.passen(),kontrollschild:()=>D(`lorenzo: AAAAH! ... Mach das WEG!`)}},
-   {a:'alan',at:[500,364],dir:1,d:'talk',look:'Alan. Er war mal in einem Gedränge und ist nie wieder ganz herausgekommen.',talk:()=>RAEUME.platz.alan27()},
+   {a:'alan',at:[500,364],dir:1,d:'talk',look:'Alan. Er hat mal ein Känguru getackelt. Das Känguru spielt heute Schach.',talk:()=>RAEUME.platz.alan27()},
    {a:'schrank',at:[790,368],dir:1,d:'talk',look:'Man nennt ihn "Schrank". Zwei Türen, kein Licht.',talk:()=>D(`schrank: Ich drücke.
      chris: Und sonst so?
      schrank: Manchmal ziehe ich.`)}]),
@@ -79,27 +82,31 @@ platz:{musik:4,walk:[60,900,346,390],
      schrank: Erst wenn es kalt ist. Sonst rostet es.`),items:{eisspray:()=>RAEUME.platz.schrank32()}},
    {a:'floh',at:[620,366],dir:1,d:'talk',look:'Der Floh. Einsfünfzig groß, hundertfünfzig Sachen schnell.',talk:()=>D(F().flohweg?`floh: Ich hab sie! Ich seh wieder alles! Leider auch den Spielstand!`:`floh: Chris! Ich hab meine Kontaktlinse verloren! Ich passe seit zehn Minuten zum SCHIEDSRICHTER!
      chris: Deine Nummer ist die 9. Mal sehen, was die Tafel sagt.`),items:{wechseltafel:()=>D(`floh: Ich seh nur einen hellen Fleck. Zeig das Alan.`)}},
-   {a:'alan',at:[740,366],dir:1,d:'talk',look:'Alan. Er schreit seit vierzig Minuten, ohne einzuatmen.',talk:()=>RAEUME.platz.alan32(),items:{wechseltafel:()=>RAEUME.platz.wechsel()}}])
+   {a:'alan',at:[740,366],dir:1,d:'talk',look:'Alan. Er schreit seit vierzig Minuten, ohne einzuatmen. Sein Hut hat sich schon zweimal ergeben.',talk:()=>RAEUME.platz.alan32(),items:{wechseltafel:()=>RAEUME.platz.wechsel()}}])
  ],
  /* 26 */
- async chris26(){const f=F();if(f.auf)return D(`chris: Prost, Neuer!`);return D(!f.alanweg?`chris: Alan muss weg. Er liebt nur zwei Dinge: Hütchen und sein KLEMMBRETT. Und das sucht er seit Tagen.`:!f.kalt?`chris: Alan ist weg! Jetzt muss das Bier kalt werden. In der Kabine ist eine Eisbox. Für Verletzte.
-    lorenzo: Warmes Bier IST eine Verletzung.`:`chris: Kalt! Und jetzt auf damit. Den Öffner hat Alan eingezogen.
+ async chris26(){const f=F();if(f.auf)return D(`chris: Prost, Neuer!`);return D(!f.alanweg?`chris: Alan muss weg. Sonst trinkt er alles allein. Beim letzten Kasten blieb uns nur der Kasten.
+    chris: Er liebt nur drei Dinge: Bier, Hütchen und sein KLEMMBRETT. Und das sucht er seit Tagen.`:!f.kalt?`chris: Alan ist weg! Jetzt muss das Bier kalt werden. In der Kabine ist eine Eisbox. Für Verletzte.
+    lorenzo: Warmes Bier IST eine Verletzung.`:`chris: Kalt! Und jetzt auf damit. Der Öffner hängt leider an Alans Hut.
     chris: Manche hier öffnen Flaschen mit dem Schlüssel für die Stollen.`)},
  async alan26(){for(;;){const a=await choose([['Ich bin der Neue.',0],['Was muss man beim Rugby können?',1],['Ist hier Biertrinken erlaubt?',2],['Ich laufe mich mal warm. Dahinten.',3]]);
-  if(a==0)await D(`alan: Position?
+  if(a==0)await D(`alan: G'day, mate! Position?
     lorenzo: Meistens liegend.`);
   if(a==1)await D(`alan: LAUFEN! FALLEN! AUFSTEHEN!
     lorenzo: Zwei davon kann ich.`);
-  if(a==2)await D(`alan: Während des Trainings? NUR ÜBER MEIN KLEMMBRETT!
-    alan: ... Wo ist eigentlich mein Klemmbrett?`);
+  if(a==2)await D(`alan: ERLAUBT? Mate, ich bin AUSTRALIER! Bier ist bei uns ein GRUNDNAHRUNGSMITTEL!
+    lorenzo: Und die anderen?
+    alan: Auch Bier. Aber KALT muss es sein! Warmes Bier ist ein VERBRECHEN!
+    alan: Hast du etwa welches? Ich würde es ja aufschreiben. Wo ist mein KLEMMBRETT?`);
   if(a==3)return}},
  async ablenken(){const f=F();drop('klemmbrett');f.alanweg=1;sfx('ding');await D(`alan: MEIN KLEMMBRETT! Du hast es GEFUNDEN!
     lorenzo: Da steht "Hütchen zählen: 400 Stück".
     alan: BEI ALLEN HÜTCHEN! Das hätte ich fast VERGESSEN!`);await walk('alan',980,360);remove('alan');redraw();return D(`gegen: EINS! ZWEI! DREI! ... EINS!`,{gegen:'Alan (weit weg)'})},
- async kuehlen(){const f=F();if(!f.alanweg)return D(`ich: Alan schaut. Ich pfeife unauffällig.`);if(f.kalt)return;drop('eisbeutel');f.kalt=1;sfx('zug');redraw();return D(`lorenzo: Patient stabil. Temperatur fällt.
+ async kuehlen(){const f=F();if(!f.alanweg)return D(`ich: Nicht, solange Alan da ist. Ein Australier hört kaltes Bier auf hundert Meter.`);if(f.kalt)return;drop('eisbeutel');f.kalt=1;sfx('zug');redraw();return D(`lorenzo: Patient stabil. Temperatur fällt.
     chris: Sie sind ein guter Arzt, Doktor.`)},
- async kasten(){const f=F();if(!f.alanweg)return D(`alan: FINGER WEG VON DEN SÄCKEN!
-    ich: Er sieht alles. Er muss weg.`);if(!f.kalt)return D(`ich: Warmes Bier? Ich habe Prinzipien. Genau eins. Dieses.`);if(!has('stollen'))return D(`ich: Zu. Fest zu. Meine Zähne sagen Nein.`);
+ async kasten(){const f=F();if(!f.alanweg)return D(`alan: CRIKEY! Hat da gerade etwas GEKLIRRT?
+    ich: Meine Knie. Alte Sportverletzung.
+    ich: Wenn er das Bier findet, ist es weg. Er muss zuerst weg.`);if(!f.kalt)return D(`ich: Warmes Bier? Ich habe Prinzipien. Genau eins. Dieses.`);if(!has('stollen'))return D(`ich: Zu. Fest zu. Meine Zähne sagen Nein.`);
   drop('stollen');f.auf=1;sfx('plopp');await wait(300);sfx('prost');redraw();await D(`chris: *plopp* Willkommen im Verein, Lorenzo.
     lorenzo: Auf den Sport!
     chris: Auf den Teil DANACH!`);await wahlbis(['Warum spielst du Rugby?','Spielst du gut?','Noch eins?'],[`chris: Der Ball ist eiförmig. Keiner weiß, wohin er springt. Da fällt es nicht auf, dass ich es auch nicht weiß.`,`chris: Ich bin der beste Spieler in meinem Trikot.`,`chris: Ich wusste es. Seelenverwandte.`],2);
@@ -116,13 +123,13 @@ platz:{musik:4,walk:[60,900,346,390],
  async tackle(mit){const f=F();if(f.tack)return D(`ich: Der Sack hat genug. Er möchte seinen Anwalt sprechen.`);if(!mit)return D(`lorenzo: Ich kann ihn nicht umhauen. Er hat mir nichts getan.
     lorenzo: Wir haben uns UMARMT, Chris.`);drop('kontrollschild');f.schild=1;redraw();sfx('ding');await D(`chris: Lorenzo? Schau mal, was der Sack von Beruf ist.
     lorenzo: "Fahrkarten, bitte" ...
-    lorenzo: DU! WEGEN DIR HABE ICH BRIEFE IM KELLER!`);await walk('lorenzo',600,366);await wait(300);await walk('lorenzo',240,356);sfx('stempel');f.tack=1;redraw();Spiel.wackel('lorenzo');await D(`alan: ... Den will ich im TEAM.
+    lorenzo: DU! WEGEN DIR HABE ICH BRIEFE IM KELLER!`);await walk('lorenzo',600,366);await wait(300);await walk('lorenzo',240,356);sfx('stempel');f.tack=1;redraw();Spiel.wackel('lorenzo');await D(`alan: CRIKEY! ... Den will ich im TEAM.
     chris: Der Sack ist jetzt ein Teppich.`);return RAEUME.platz.fertig27()},
  async schmieren(){const f=F();if(f.fett)return;drop('vaseline');f.fett=1;sfx('quietsch');return D(`ich: Vaseline auf jedes Gelenk. Die Maschine seufzt vor Glück.`)},
- async gedraenge(){const f=F();if(f.schrum)return D(`ich: Nie wieder. Mein Nacken hat jetzt eine Gangschaltung.`);if(!f.fett)return D(`ich: *drück* ... Nichts. Festgerostet. Da muss etwas Fettiges ran.`);await D(`alan: Drei Kommandos! In der RICHTIGEN Reihenfolge! Das erste?`);await wahlbis(['Schieben!','Hocken!','Trinken!'],[`alan: SO entstehen Bandscheibenvorfälle!`,`schrank: Ich hocke.`,`alan: Das ist das VIERTE Kommando!`],1);await D(`alan: Das zweite?`);await wahlbis(['Festhalten!','Loslassen!','Kitzeln!'],[`schrank: Ich halte dich, Chris.
+ async gedraenge(){const f=F();if(f.schrum)return D(`ich: Nie wieder. Mein Nacken hat jetzt eine Gangschaltung.`);if(!f.fett)return D(`ich: *drück* ... Nichts. Festgerostet. Da muss etwas Fettiges ran.`);await D(`alan: Drei Kommandos! In der RICHTIGEN Reihenfolge! Das erste?`);await wahlbis(['Schieben!','Hocken!','Trinken!'],[`alan: SO entstehen Bandscheibenvorfälle!`,`schrank: Ich hocke.`,`alan: Das ist das VIERTE Kommando! Und das WICHTIGSTE!`],1);await D(`alan: Das zweite?`);await wahlbis(['Festhalten!','Loslassen!','Kitzeln!'],[`schrank: Ich halte dich, Chris.
     chris: Das ist mein Ohr.`,`schrank: Ich bin umgefallen.`,`schrank: Hihi.`],0);await D(`alan: Und JETZT?`);await wahlbis(['Danke sagen!','Weglaufen!','SCHIEBEN!'],[`alan: HÖFLICHKEIT gewinnt kein GEDRÄNGE!`,`alan: Die Maschine hat keine BEINE! Wovor läufst du WEG?`,`schrank: ICH DRÜCKE!`],2);f.schrum=1;sfx('zug');for(const w of['chris','schrank','lorenzo'])Spiel.wackel(w);await D(`chris: Sie bewegt sich! Sie fährt! Sie fährt auf den PARKPLATZ!
     alan: MEIN AUTO!`);sfx('stempel');return RAEUME.platz.fertig27()},
- async fertig27(){const f=F();if(!(f.pass&&f.tack&&f.schrum))return;await D(`alan: SCHLUSS FÜR HEUTE! Ab unter die Dusche! Ihr riecht wie eine BRAUEREI im SUMPF!
+ async fertig27(){const f=F();if(!(f.pass&&f.tack&&f.schrum))return;await D(`alan: SCHLUSS FÜR HEUTE! Ab unter die Dusche! Ihr riecht wie eine BRAUEREI im SUMPF! Und das mit der Brauerei war ein LOB!
     lorenzo: Danke, Trainer!`);return ch(28)},
  /* 30 */
  async wecken(){const f=F();if(f.wach)return;drop('kaffeebecher');f.wach=1;sfx('schluck');return D(`lorenzo: *schlürf* ... Ich sehe Farben. Die meisten sind braun.
@@ -133,11 +140,11 @@ platz:{musik:4,walk:[60,900,346,390],
     ich: Erst Kaffee. Sonst zündet er sich den Bart an.`);drop('feuerzeug');drop('kippen');f.rauch=1;sfx('zug');Spiel.neu('lorenzo');Spiel.neu('chris');await D(`lorenzo: Aaaah. Frische Luft.
     chris: Und gleich gibt es FRÜHSTÜCK. Alan hat Rührei versprochen.
     lorenzo: Mit Speck.
-    chris: Mit VIEL Speck.`);put('alan',980,356,-1);await walk('alan',560,356);await D(`alan: GUTEN MORGEN, IHR SCHNAPSDROSSELN!
+    chris: Mit VIEL Speck.`);put('alan',980,356,-1);await walk('alan',560,356);await D(`alan: G'DAY, IHR SCHNAPSDROSSELN!
     chris: Psssst. Nicht so laut, Alan.
     alan: DAS IST MEINE FLÜSTERSTIMME!
     lorenzo: Wo ist das Rührei?
-    alan: FRÜHSTÜCK FÄLLT AUS! Stattdessen: ZEHN KILOMETER LAUFEN!`);await wait(700);f.husten=1;sfx('auto');redraw();for(const w of['chris','lorenzo'])Spiel.wackel(w);await D(`chris: *HUST* *HUST* ZEHN?!
+    alan: FRÜHSTÜCK FÄLLT AUS! Stattdessen: ZEHN KILOMETER LAUFEN! Das BIER steht im ZIEL!`);await wait(700);f.husten=1;sfx('auto');redraw();for(const w of['chris','lorenzo'])Spiel.wackel(w);await D(`chris: *HUST* *HUST* ZEHN?!
     lorenzo: *HUUUUUST* KILOMETER?!
     alan: Wo seid ihr? Ich sehe NICHTS mehr!
     lorenzo: *hust* Kann man auch zehn METER laufen?
@@ -165,7 +172,8 @@ platz:{musik:4,walk:[60,900,346,390],
     ich: Still? Mit Lorenzo? Das geht nicht. Ich muss mit ihm angeben.`);if(!f.mundl)return D(`alan: Ohne MUNDSCHUTZ kommt hier keiner rein!`);if(!f.schrankmued)return D(`alan: Für wen denn? Der Schrank STEHT doch noch!`);
   f.lrein=1;sfx('gong');await D(`alan: ... Na gut. Schrank RAUS! Lorenzo REIN!
     lorenzo: JAAAA! Halt mein BIER, Chris!
-    chris: Du hast ein BIER auf der BANK?`);walk('schrank',540,350);await walk('lorenzo',980,360);remove('lorenzo');await wait(400);sfx('stempel');await D(`gegen: LORENZO! LORENZO! Er hat DREI Mann umgerannt!
+    chris: Du hast ein BIER auf der BANK?
+    alan: Gib her. Ich halte es. PROFESSIONELL.`);walk('schrank',540,350);await walk('lorenzo',980,360);remove('lorenzo');await wait(400);sfx('stempel');await D(`gegen: LORENZO! LORENZO! Er hat DREI Mann umgerannt!
     gegen: Zwei davon waren von UNS!`,{gegen:'Publikum'});await D(`chris: Und ich? Jetzt sitze ich hier ALLEIN.
     chris: Der Floh sieht auch nicht gut aus. Beziehungsweise: Er sieht gar nichts.`)},
  async wechseltafel(){const f=F();if(!f.lrein)return D(`alan: PFOTEN WEG von der Tafel!
@@ -341,7 +349,7 @@ wald:{musik:2,walk:[60,900,346,390],
   {a:'prof',at:[650,364],dir:1,d:'talk',look:'Der Professor. Er macht eine Pause für die Wissenschaft.',talk:()=>D(F().prof?`prof: Kalium! Faszinierend!`:`prof: Wadenkrampf. Akuter Kaliummangel. Ich stehe hier, bis mir jemand eine Banane bringt.
      chris: Du stehst mitten auf dem WEG.
      prof: Ich weiß. Im Verpflegungskorb am Baum müsste eine sein.`),items:{banane:()=>RAEUME.wald.prof()}},
-  {id:'korb',n:'Verpflegungskorb',r:[110,238,76,60],at:[180,362],dir:-1,d:'open',look:'Alans Verpflegungskorb. Inhalt: Obst und Verachtung.',...alle(hol('banane','ba',`ich: Eine Banane. King Louie wäre stolz.`,`ich: Nur noch Verachtung. Die lasse ich liegen.`))}
+  {id:'korb',n:'Verpflegungskorb',r:[110,238,76,60],at:[180,362],dir:-1,d:'open',look:'Alans Verpflegungskorb. Inhalt: Obst, Verachtung und ein Zettel: "Bier gibt es im ZIEL!"',...alle(hol('banane','ba',`ich: Eine Banane. King Louie wäre stolz.`,`ich: Nur noch Verachtung. Die lasse ich liegen.`))}
  ],
  async los(){const f=F();drop('bierangel');f.lweg=1;sfx('auto');await D(`lorenzo: ... Bier?
     chris: Hol es dir, Tiger.
@@ -389,7 +397,7 @@ ziel:{musik:4,walk:[60,900,346,390],cast:S=>[{id:'alan',x:690,y:350,dir:-1},{id:
    prof: Physikalisch ist das unmöglich. Ich habe es dreimal nachgerechnet.
    alan: Samstag ist SPIEL. Ihr seid beide im KADER!
    lorenzo: Gibt es da Bier?
-   alan: DANACH.
+   alan: Mate. Ich bin AUSTRALIER. Natürlich gibt es BIER! DANACH! Und zwar KALT!
    chris: Dann gewinnen wir.`);return ch(32)},hs:[]},
 feld:{musik:2,walk:[60,900,346,390],
  cast:S=>[...[1,2,3,4,5,6,7,8].map(i=>({id:'g'+i,x:250+i*72,y:i%2?350:376,dir:-1}))],
@@ -423,10 +431,10 @@ clubhaus:{musik:5,walk:[60,900,346,390],
   {id:'cltuer',n:'Ausgang',r:[26,90,90,212],at:[80,354],dir:-1,d:'use',exit:1,use:'Gehen? VOR dem Bier? Bin ich krank?'},
   {id:'vitrine',n:'Pokalvitrine',r:[164,84,130,110],at:[250,356],d:'open',look:S=>S.f.po?'Leer. Bis auf eine Urkunde: "Teilgenommen, 1987".':'Ein einziger Pokal. "Schönste Vereinsjacke 1991". Er fasst mindestens vier Liter.',...alle(hol('pokal','po',`ich: Der Pokal! Groß wie ein Eimer. Und innen wohnt eine Spinne.`,`ich: Mehr haben wir nie gewonnen.`))},
   {id:'cspuele',n:'Spülbecken',r:[690,196,74,50],at:[720,356],d:'use',look:'Ein Spülbecken. Der sauberste Ort im Verein.',use:'Meine Hände? Die sind heute historisch. Die wasche ich nicht.',items:{pokal:()=>RAEUME.clubhaus.spuelen()}},
-  {id:'fass',n:'Bierfass',r:[420,196,70,60],at:[450,360],d:'use',look:S=>S.f.zapf?'Es läuft. Das Fass und mein Leben.':'Das Fass ist voll, aber der Hahn fehlt. "Eingezogen. Alan."',use:()=>F().zapf?D(`ich: Uschi zapft. Ich trinke. Arbeitsteilung.`):D(`ich: Ohne Zapfhahn kommt nichts. Den hat Alan.`),items:{zapfhahn:()=>RAEUME.clubhaus.hahn()}},
+  {id:'fass',n:'Bierfass',r:[420,196,70,60],at:[450,360],d:'use',look:S=>S.f.zapf?'Es läuft. Das Fass und mein Leben.':'Das Fass ist voll, aber der Hahn fehlt. Ein Zettel: "SIEGERBIER! Erst gewinnen! Alan."',use:()=>F().zapf?D(`ich: Uschi zapft. Ich trinke. Arbeitsteilung.`):D(`ich: Ohne Zapfhahn kommt nichts. Den hat Alan.`),items:{zapfhahn:()=>RAEUME.clubhaus.hahn()}},
   {id:'siegfoto',n:'Mannschaftsfoto',r:[330,80,100,70],at:[380,354],d:'look',look:'Unser Team. Lorenzo ist verschwommen. Er war gerade auf dem Weg zum Buffet.'},
-  {a:'uschi',at:[560,362],d:'talk',look:'Uschi. Sie führt die Bar, die Kasse und die Mannschaft.',talk:()=>D(F().zapf?`uschi: Das Bier läuft! Jetzt noch etwas, wo ich es REINMACHEN kann.`:`uschi: Kein Glas, kein Hahn. Alan hat den Zapfhahn eingesteckt. "Bis zum ersten Sieg", hat er gesagt. Vor elf Jahren.`),items:{pokal:()=>D(`uschi: Da wohnt eine SPINNE drin! Erst spülen!`),pokalsauber:()=>RAEUME.clubhaus.runde()}},
-  {a:'alan',at:[700,364],dir:1,d:'talk',look:'Alan. Er lächelt. Es sieht aus, als täte es weh.',talk:()=>RAEUME.clubhaus.alan()},
+  {a:'uschi',at:[560,362],d:'talk',look:'Uschi. Sie führt die Bar, die Kasse und die Mannschaft.',talk:()=>D(F().zapf?`uschi: Das Bier läuft! Jetzt noch etwas, wo ich es REINMACHEN kann.`:`uschi: Kein Glas, kein Hahn. Das ist Alans SIEGERBIER. Den Zapfhahn hat er selbst, "bis zum ersten Sieg". Das war vor elf Jahren. Seitdem trinkt er aus der Flasche.`),items:{pokal:()=>D(`uschi: Da wohnt eine SPINNE drin! Erst spülen!`),pokalsauber:()=>RAEUME.clubhaus.runde()}},
+  {a:'alan',at:[700,364],dir:1,d:'talk',look:'Alan. Er lächelt unter dem Cowboyhut. Es sieht aus, als täte es weh.',talk:()=>RAEUME.clubhaus.alan()},
   {a:'schrank',at:[300,366],dir:-1,d:'talk',look:'Der Schrank. Stolz. Und voller Splitter.',talk:()=>D(`schrank: Ich habe gejubelt.
      chris: Das haben die Gläser auch gemerkt.`)},
   {a:'lorenzo',at:[400,366],dir:-1,d:'talk',look:'Lorenzo. Held des Tages. Gras im Bart, Glanz im Auge.',talk:()=>D(`lorenzo: Acht Mann, Chris! ACHT!
@@ -436,8 +444,10 @@ clubhaus:{musik:5,walk:[60,900,346,390],
  async spuelen(){drop('pokal');sfx('schluck');give('pokalsauber');return D(`ich: Schrubb, schrubb ... Die Spinne zieht in den Schrank. Den echten.`)},
  async alan(){const f=F();if(f.hahn)return D(`alan: Morgen um sieben: TRAINING!
     chris: Morgen ist SONNTAG.
-    alan: ... Dann ACHT.`);await D(`alan: Ihr habt gewonnen. Das ist ... ungewohnt.`);await wahlbis(['Gib den Zapfhahn her!','Danke, Alan. Für alles.','Wann gibt es Frühstück?'],[`alan: SO redet man nicht mit seinem TRAINER!`,`alan: ... *schnief* ... Heuschnupfen. Schlimm dieses Jahr.`,`alan: FRÜHSTÜCK FÄLLT AUS!`],1);f.hahn=1;sfx('ding');give('zapfhahn');return D(`alan: Hier. Der Zapfhahn. Ich trage ihn seit elf Jahren am HERZEN.
-    chris: Er ist warm.`)},
+    alan: ... Dann ACHT.`);await D(`alan: Ihr habt gewonnen, mates. Das ist ... ungewohnt.
+    alan: Elf Jahre warte ich auf dieses BIER.`);await wahlbis(['Gib den Zapfhahn her!','Danke, Alan. Für alles.','Wann gibt es Frühstück?'],[`alan: SO redet man nicht mit seinem TRAINER!`,`alan: ... *schnief* ... Heuschnupfen. Schlimm dieses Jahr.`,`alan: FRÜHSTÜCK FÄLLT AUS!`],1);f.hahn=1;sfx('ding');give('zapfhahn');return D(`alan: Hier. Der Zapfhahn. Ich trage ihn seit elf Jahren am HERZEN.
+    chris: Er ist warm.
+    alan: Der HAHN darf das! Das BIER nicht!`)},
  async hahn(){const f=F();drop('zapfhahn');f.zapf=1;sfx('stempel');redraw();return D(`ich: Dreh ... klopf ... *ZISCH* ... ES LÄUFT!`)},
  async runde(){const f=F();if(!f.zapf)return D(`uschi: Sauber! Aber ohne Zapfhahn kann ich dir nur LUFT einschenken.`);drop('pokalsauber');sfx('schluck');await D(`uschi: Vier Liter! Für die HELDEN!
     lorenzo: Wer trinkt zuerst?`);await wahlbis(['Lorenzo! Er hat das Rennen gewonnen.','Ich! Acht Mann!','Beide gleichzeitig!'],[`lorenzo: Nein, DU! Acht Mann!`,`alan: Du hast NICHT getroffen!`,`lorenzo: Zwei Bärte, ein Pokal! Wie im MÄRCHEN!`],2);sfx('prost');tanz(['lorenzo','schrank','alan','chris']);await D(`schrank: Ich singe jetzt.
@@ -482,5 +492,5 @@ function tippRG(S){const f=S.f,h=i=>S.inv.includes(i),zk='Durch die Tür links g
  case 30: if(!f.wach)return ['Lorenzo aufwecken',h('kaffeebecher')?'Gib Lorenzo den Kaffee.':'Auf der Bank steht Alans Thermoskanne.'];return ['Feuer finden',h('feuerzeug')?'Gib Lorenzo Feuer.':h('sprudel')?'Gib dem Schrank das Sprudelwasser.':h('aspirin')&&h('wasserbecher')?'Löse die Tablette im Wasser auf.':'Der Schrank tauscht Feuer gegen eine Kopfschmerztablette. In der Kabine gibt es eine Tablette und Wasser.'];
  case 31: if(!f.lweg)return ['Lorenzo zum Laufen bringen',h('bierangel')?'Halte Lorenzo die Bierangel vor die Nase.':h('rute')?'Häng die Bierdose an die Rute.':'Bau eine Angel: Ast vom umgefallenen Baum, Absperrband, Bierdose.'];if(S.scene=='wald'){if(!f.prof)return ['Den Lauf überstehen',h('banane')?'Gib dem Professor die Banane.':'Der Professor braucht eine Banane. Links steht ein Korb.'];if(!f.weg)return ['Den Lauf überstehen','Dreh den Wegweiser wieder richtig.'];return ['Den Lauf überstehen','Weiter nach rechts zum See.']}return ['Durch den See schwimmen',f.fluegel?'Ab ins Wasser!':h('schwimmfluegel')?'Benutze die Schwimmflügel mit Chris selbst.':'In der Rettungshütte gibt es Schwimmflügel.'];
  case 32: if(!f.klappe)return ['Ordentlich angeben','Rede mit Lorenzo und übertrumpfe seine Sprüche.'];if(!f.lrein)return ['Lorenzo ins Spiel bringen',!f.mundl?(h('mundschutz')?'Gib Lorenzo den Mundschutz.':'In der Sporttasche liegt der Mundschutz.'):!f.schrankmued?(h('eisspray')?'Benutze das Eisspray mit dem Schrank.':'Schau noch mal in die Sporttasche.'):'Rede jetzt mit Alan.'];return ['Chris ins Spiel bringen',h('wechseltafel')?'Zeig Alan die Wechseltafel. Der Floh trägt die 9.':'Nimm die Wechseltafel aus dem Gras.'];
- default: if(S.scene=='feld')return ['Durch die Verteidigung brechen','Lauf einfach weiter!'];if(!f.zapf)return ['Den Sieg feiern',h('zapfhahn')?'Benutze den Zapfhahn mit dem Bierfass.':'Alan hat den Zapfhahn. Sei nett zu ihm.'];return ['Den Sieg feiern',h('pokalsauber')?'Gib Uschi den sauberen Pokal.':h('pokal')?'Spül den Pokal im Spülbecken.':'Als Glas eignet sich der Pokal in der Vitrine.'];
+ default: if(S.scene=='feld')return ['Durch die Verteidigung brechen','Lauf einfach weiter!'];if(!f.zapf)return ['Den Sieg feiern',h('zapfhahn')?'Benutze den Zapfhahn mit dem Bierfass.':'Alan hütet den Zapfhahn für das Siegerbier. Sei nett zu ihm.'];return ['Den Sieg feiern',h('pokalsauber')?'Gib Uschi den sauberen Pokal.':h('pokal')?'Spül den Pokal im Spülbecken.':'Als Glas eignet sich der Pokal in der Vitrine.'];
  }}
