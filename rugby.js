@@ -24,8 +24,11 @@ platz:{musik:4,walk:[60,900,346,390],
    lorenzo: Ich bin Lorenzo. Ich bin wegen der dritten Halbzeit hier.
    chris: *wischt sich eine Träne weg* Ich bin Chris. Ich glaube, wir werden Freunde.
    chris: Unter den Tackle-Säcken liegt ein Kasten Bier. Aber er ist warm, er ist zu, und da drüben steht ALAN.
-   lorenzo: Hat der was gegen Bier?
-   chris: Alan ist AUSTRALIER. Er hat was gegen Bier, das ANDERE trinken.`)}
+   lorenzo: Wieso liegt das Bier unter den TACKLE-SÄCKEN?
+   chris: Wegen Alan. Er ist AUSTRALIER. Er hat was gegen Bier, das ANDERE trinken.
+   chris: Im Spind hat er es gefunden. Im Spülkasten auch. Sogar im Erste-Hilfe-Schrank, hinter den Dinosaurier-Pflastern.
+   chris: Aber unter die Säcke schaut er NIE. Wer sie anfasst, muss sie nämlich auch AUFRÄUMEN.
+   lorenzo: Versteckt unter ARBEIT. Da hätte ich auch nie gesucht.`)}
   if(c==27){await card(27);await D(`alan: G'DAY, HERRSCHAFTEN! Wer von euch riecht hier nach BIER?
    chris: Das ist mein Aftershave.
    lorenzo: Meins auch. Wir teilen uns eine Flasche.
@@ -47,7 +50,7 @@ platz:{musik:4,walk:[60,900,346,390],
   {id:'zurkabine',n:'Zur Kabine',r:[40,150,104,150],at:[100,354],dir:-1,d:'use',exit:1,look:'Das Vereinsheim. Unten Kabine, oben Clubhaus, überall Schimmel.',use:()=>S_().ch==32?D(`ich: Jetzt in die Kabine? Und wenn sie uns BRAUCHEN?`):go('kabine',100,356,1)},
   {id:'tore',n:'Rugbytor',r:[640,30,120,100],at:[690,352],d:'look',look:['Ein Tor in H-Form. H wie "Hilfe".','Man schießt oben drüber. Beim Fußball würde man dafür ausgelacht.']},
   ...wenn(26,[
-   {id:'kasten',n:'Tackle-Säcke mit Geheimnis',r:[530,250,120,72],at:[560,364],d:'open',look:'Drei Tackle-Säcke. Darunter klirrt es verdächtig.',...alle(()=>RAEUME.platz.kasten()),items:{eisbeutel:()=>RAEUME.platz.kuehlen(),stollen:()=>RAEUME.platz.kasten()}},
+   {id:'kasten',n:'Tackle-Säcke mit Geheimnis',r:[530,250,120,72],at:[560,364],d:'open',look:'Drei Tackle-Säcke. Wer sie bewegt, muss aufräumen. Das sicherste Bierversteck im ganzen Verein.',...alle(()=>RAEUME.platz.kasten()),items:{eisbeutel:()=>RAEUME.platz.kuehlen(),stollen:()=>RAEUME.platz.kasten()}},
    {a:'chris',at:[400,362],dir:1,d:'talk',look:'Chris. Bart, Bauch, breites Grinsen. Ich vertraue ihm sofort.',talk:()=>RAEUME.platz.chris26()},
    {a:'alan',at:[710,364],dir:1,d:'talk',look:'Alan, der Trainer. Australier. Cowboyhut, Lederjacke, kurze Hose. Oben Winter, unten Sommer.',talk:()=>RAEUME.platz.alan26(),items:{klemmbrett:()=>RAEUME.platz.ablenken()}}]),
   ...wenn(27,[
@@ -204,7 +207,7 @@ kabine:{musik:4,walk:[60,900,346,390],
      floh: Im Spind liegen manchmal welche. In den SCHUHEN.`)},
    {a:'schrank',at:[310,364],dir:-1,d:'talk',look:'Der Schrank. Er trommelt mit den Fingern. Die Wand hat Risse.',talk:()=>D(F().trommel?`schrank: Bumm. Tschak. Ich fühle es.`:`schrank: Ich habe Rhythmus. Aber keine Trommel.
      lorenzo: Für ein gutes Duschduett braucht man einen Schlagzeuger!`),items:{putzeimer:()=>RAEUME.kabine.trommel()}}]),
-  ...wenn(30,[{a:'prof',at:[400,364],dir:1,d:'talk',look:'Der Professor. Er spielt Rugby mit Brille und Fußnoten.',talk:()=>D(`prof: Statistisch gesehen hilft gegen einen Kater nur, nicht zu trinken.
+  ...wenn(30,[{a:'prof',at:[400,364],dir:1,d:'talk',look:'Der Professor. Er spielt Rugby mit Brille und Fußnoten. Seit gestern Abend schaut er mir nicht mehr in die Augen.',talk:()=>D(`prof: Statistisch gesehen hilft gegen einen Kater nur, nicht zu trinken.
      chris: Und praktisch?
      prof: Eine Kopfschmerztablette, aufgelöst in Wasser.`)}])
  ],
@@ -241,20 +244,24 @@ dusche:{musik:4,walk:[90,820,346,352],
  async warm(){const f=F();drop('duschmarke');f.warm=1;sfx('kasse');await wait(300);sfx('zug');redraw();return D(`chris: Aaaaah! WARM! Ich spüre wieder meine ... meine Eltern!
     lorenzo: Dampf! Wie in der Sauna! Oder im DSCHUNGEL!`)},
  async shampoo(){const f=F();if(!f.warm)return D(`chris: Erst warmes Wasser! Bei der Kälte schäume ich nur vor WUT!`);drop('shampoo');f.schaum=1;sfx('quietsch');Spiel.neu('chris');Spiel.neu('lorenzo');return D(`chris: Schaum! Überall Schaum! Und die Flasche ist unser MIKROFON!`)},
+ /* Mitten im Duett: Der Professor kommt mit Handtuch herein, staunt und geht wortlos */
+ async besuch(){const f=F();f.noten=1;redraw();Spiel.singt(['chris','lorenzo'],1);Spiel.blick(330);put('prof',-50,344,1);await walk('prof',250,344);await wait(700);f.staunt=1;Spiel.neu('prof');sfx('plopp');await wait(2100);face('prof',-1);await wait(500);await walk('prof',-60,344);remove('prof');f.staunt=0;f.noten=0;Spiel.singt(['chris','lorenzo'],0);redraw()},
  async singen(){const f=F();if(!f.warm)return D(`chris: Ich s-s-singe nicht bei f-f-fünf Grad!
     lorenzo: Du singst doch schon. Sehr hoch.`);if(!f.schaum)return D(`chris: Zum Singen fehlt mir ein Mikrofon. Und Schaum. Alle großen Künstler haben Schaum.`);if(!f.trommel)return D(`chris: Uns fehlt noch der RHYTHMUS. Haben wir einen Trommler?
     lorenzo: Der Schrank hat Hände wie Bratpfannen!`);
   await D(`lorenzo: Chris? Kennst du den Song von KING LOUIE? Aus dem DSCHUNGELBUCH?
     chris: Ob ich ihn KENNE? Ich BIN er!
     lorenzo: Aber mit EIGENEM Text! Für uns!
-    schrank: *BUMM* *TSCHAK* *BUMM*`);Spiel.musik(9);tanz(['chris','lorenzo'],4);
+    schrank: *BUMM* *TSCHAK* *BUMM*`);Spiel.musik(10);tanz(['chris','lorenzo'],4);
   await D(`chris: ♪ Mein Bart ist nass, mein Bauch ist rund, und Duschen ist ... ♪`);await wahlbis(['♪ ... gesund! ♪','♪ ... Tomate! ♪','♪ ... am Dienstag! ♪'],[`chris: JA! Du hast es im BLUT!`,`chris: Das ist ein Gemüse, kein Reim.`,`chris: Nichts reimt sich auf Dienstag.`],0);
   await D(`lorenzo: ♪ Schubidu, ich mach ein Tor, mit Shampoo hinter meinem ... ♪`);await wahlbis(['♪ ... Auto! ♪','♪ ... Ohr! ♪','♪ ... Steuerberater! ♪'],[`lorenzo: Warum steht dein Auto in der Dusche?`,`lorenzo: ♪ OHR! OHR! OHR! ♪`,`lorenzo: Der hat mich auch schon mal gewaschen.`],1);
-  await D(`chris: ♪ Wir sind zwei Affen, frisch und rein, ♪
+  await RAEUME.dusche.besuch();await D(`chris: ♪ Wir sind zwei Affen, frisch und rein, ♪
     lorenzo: ♪ und einer davon braucht ein ... ♪`);await wahlbis(['♪ ... Klavier! ♪','♪ ... Handtuch! ♪','♪ ... Bananenbein! ♪'],[`chris: Das passt nicht durch die Tür.`,`chris: Stimmt. Aber es reimt sich nicht.`,`chris: Was ist das? Egal! GROSSARTIG!`],2);
   sfx('prost');await D(`schrank: *BUMM* *TSCHAK* *KRACH*
     floh: Er hat den Eimer DURCHGETROMMELT!
-    alan: WER SINGT DA?! ... Und warum ist es so GUT?`,{schrank:'Schrank (aus der Kabine)',floh:'Floh (aus der Kabine)',alan:'Alan (vor der Tür)'});tanz(['chris','lorenzo'],0);
+    alan: WER SINGT DA?! ... Und warum ist es so GUT?`,{schrank:'Schrank (aus der Kabine)',floh:'Floh (aus der Kabine)',alan:'Alan (vor der Tür)'});tanz(['chris','lorenzo'],0);Spiel.musik(4);
+  await D(`lorenzo: War da vorhin jemand?
+    chris: Nur der Dampf. Der hatte eine Brille auf.`);
   await D(`lorenzo: Du, Chris? Morgen ist wieder Training. Und meine letzte Bahn ist weg.
     chris: Schlaf bei mir! Corinna freut sich bestimmt!
     lorenzo: Wer ist Corinna?

@@ -139,6 +139,8 @@ function marken(){const m=$('#marken');if(!m)return;m.replaceChildren();schilder
 function schwips(n){const da=S?.scene==='kneipe'||[22,26,29].includes(S?.ch)||S?.scene==='clubhaus';view.style.setProperty('--sw',da?n*(S.ch>7?.2:.45)+'deg':'0deg');view.classList.toggle('schwankt',da&&n>1)}
 function tanz(l,an){for(const id of l){const e=acts[id]?.el;e?.classList.toggle('tanzt',an==1);e?.classList.toggle('walzer',an==2);e?.classList.toggle('faellt',an==3);e?.classList.toggle('schunkelt',an==4)}}
 function neu(id){const e=acts[id]?.el;if(e){e.querySelector('.dreh').innerHTML=bild(id);farbenEintragen()}}
+const singt=(l,an)=>{for(const id of l)acts[id]?.el.classList.toggle('redet',!!an)};
+const blick=x=>{focus=null;manual=Math.max(0,Math.min(W-vis,x-vis/2))};
 const wackel=id=>{const e=acts[id]?.el;e?.classList.add('wackelt');setTimeout(()=>e?.classList.remove('wackelt'),600)};
 function dialog(id,auf){for(const d of['#menue','#hilfe','#keinvoll'])$(d).hidden=true;if(id)$(id).hidden=!auf}
 
@@ -208,10 +210,27 @@ const LIEDER=[
  {bpm:150,drei:1,a:[[48,0],[45,1],[53,0],[55,0]],m:[76,0,0,79,0,0,84,0,83,81,0,0,76,0,0,0,77,0,0,81,0,0,84,0,83,0,79,74,0,0,0,0]},
  {bpm:178,a:[[57,1],[50,1],[52,0],[57,1]],m:[69,0,72,76,0,72,0,76,77,0,74,0,69,0,74,0,76,0,71,68,0,71,0,76,81,0,76,0,72,0,69,0]},
  {bpm:92,a:[[55,0],[60,0],[62,0],[55,0]],m:[67,0,71,0,74,0,71,0,76,0,74,0,72,0,0,0,74,0,72,0,69,0,66,0,67,0,0,0,71,0,74,0]},
- {bpm:168,a:[[45,1],[45,1],[52,0],[45,1]],m:[57,0,60,64,0,60,57,0,0,0,64,0,62,60,57,0,59,0,56,52,0,56,59,0,62,0,59,0,57,0,0,0]}];
-function musik(n){mus=n??0}
+ {bpm:168,a:[[45,1],[45,1],[52,0],[45,1]],m:[57,0,60,64,0,60,57,0,0,0,64,0,62,60,57,0,59,0,56,52,0,56,59,0,62,0,59,0,57,0,0,0]},
+ {fn:(n,t)=>dschungel(n,t)}];
+/* Eigener Dschungel-Swing fürs Duschduett: Trommeln, laufender Bass, Bläser, 16 Takte; selbst komponiert */
+const DS={k:['d','d','A','A','g','d','A','d','F','D','g','C','F','D','C','F'],b:{d:[38,41,45,41],A:[33,37,40,43],g:[43,46,50,46],F:[41,45,48,45],D:[38,42,45,48],C:[36,40,43,46]},h:{d:[62,65,69],A:[61,64,67],g:[62,67,70],F:[60,65,69],D:[60,66,69],C:[60,64,70]},
+ m:[74,0,72,69,0,65,67,0, 69,0,0,62,0,65,0,0, 73,0,76,73,0,69,67,0, 64,0,0,69,0,0,0,0, 70,0,74,70,0,67,70,0, 69,0,65,0,62,0,0,0, 64,67,0,70,0,69,0,61, 62,0,0,0,74,0,0,0,
+  77,0,76,77,0,72,0,69, 66,0,69,72,0,0,74,0, 74,0,70,67,0,70,0,74, 76,0,74,72,0,70,67,0, 69,0,72,77,0,79,0,77, 78,0,74,0,72,0,69,0, 70,0,74,0,76,0,72,0, 77,0,0,72,77,0,0,0]};
+let rausch=null;
+function besen(t,d,v,hoch){if(!rausch){rausch=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const c=rausch.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const q=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();q.buffer=rausch;f.type='highpass';f.frequency.value=hoch;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);q.connect(f).connect(g).connect(master);q.start(t);q.stop(t+d+.02)}
+function dschungel(n,t){const s=n%128,takt=s>>3,i=s%8,a=DS.k[takt],v=60/176,rund=(n>>7)%2,H=DS.h[a];
+ if(i%2===0)ton(DS.b[a][i/2],t,v*.95,'triangle',.3);
+ if(i===2||i===6){H.forEach(x=>ton(x,t,.1,'square',.02));besen(t,.11,.07,1800)}
+ if(i%2||i===0||i===4)besen(t,.05,.03,6500);
+ const tom={0:50,3:57,4:50,6:45,7:45}[i];if(tom)ton(tom,t,.2,'sine',i===0||i===6?.34:.22,tom-12);
+ if(i===3||i===5)ton(i===3?91:86,t,.05,'triangle',.07);
+ if(takt<8&&takt%2&&(i===3||i===6))H.forEach(x=>ton(x+12,t,i===3?.12:.26,'sawtooth',.026,x+12.01));
+ if(takt>7&&i===7)H.forEach(x=>ton(x+12,t,.16,'sawtooth',.02));
+ const m=DS.m[s];if(m){let l=1;while(l<4&&!DS.m[(s+l)%128])l++;const d=v*.5*l*.95;if(rund){ton(m-14,t,.07,'sawtooth',.05,m-12);ton(m-12,t+.05,d,'sawtooth',.07);ton(m-12,t+.05,d,'triangle',.12)}else{ton(m,t,d,'square',.045);ton(m,t,d,'triangle',.12)}}
+ return i%2?v/3:v*2/3}
+function musik(n){n=n??0;if(n!==mus&&LIEDER[n].fn)schritt=0;mus=n}
 function spiel(){if(!ac||ac.state!=='running')return;if(naechst<ac.currentTime-.3)naechst=ac.currentTime+.05;
- while(naechst<ac.currentTime+.18){const L=LIEDER[mus],s=schritt%32,d=60/L.bpm/2,k=L.a[s>>3],t=naechst,b=L.drei?schritt%6:s%8;
+ while(naechst<ac.currentTime+.18){const L=LIEDER[mus];if(L.fn){naechst+=L.fn(schritt++,naechst);continue}const s=schritt%32,d=60/L.bpm/2,k=L.a[s>>3],t=naechst,b=L.drei?schritt%6:s%8;
   if(L.drei){if(b===0)ton(k[0]-12,t,d*2.4,'triangle',.26);if(b===2||b===4)[0,k[1]?3:4,7].forEach(i=>ton(k[0]+12+i,t,d*1.2,'triangle',.05))}else if(b===0||b===3||b===6)ton(k[0]-12+(b===6?7:0),t,d*1.8,'triangle',.26);
   if(!L.drei&&(b===2||b===4||b===7))[0,k[1]?3:4,7].forEach(i=>ton(k[0]+12+i,t,d*.6,'square',.022));
   const m=L.m[s];if(m&&(schritt>>5)%3<2)ton(m,t,d*1.9,'triangle',.13);
@@ -222,6 +241,6 @@ function sfx(n){if(!ac||!laut||fast)return;const t=ac.currentTime+.01,q=(l,ty='s
  quietsch:()=>q([[86,0,.12,98],[98,.14,.14,84]],'sine',.22),gong:()=>q([[79,0,.6],[75,.25,.6],[72,.5,.9]],'sine',.25),schluck:()=>q([[50,0,.1,60],[52,.16,.1,62]],'sine',.3),treffer:()=>q([[72,0,.07],[79,.07,.07],[84,.14,.2]]),prost:()=>q([[96,0,.5],[103,.03,.6]],'triangle',.2),auto:()=>q([[33,0,1.6,45]],'sawtooth',.09)})[n]?.()}
 
 function init(){$('#b-tipp').hidden=false;setzeSprache(sprache);farbenEintragen();layout();addEventListener('resize',layout);new ResizeObserver(layout).observe(document.documentElement);zeigTitel()}
-return{get S(){return S},get mus(){return mus},D,say,walk,face,put,remove,wait,choose,give,drop,go,card,redraw,sfx,has,kapitel,wackel,schwips,tanz,neu,musik,abspann,init,
+return{get S(){return S},get mus(){return mus},D,say,walk,face,put,remove,wait,choose,give,drop,go,card,redraw,sfx,has,kapitel,wackel,schwips,tanz,neu,singt,blick,musik,abspann,init,
  test:{busy:()=>busy,wahl:()=>wahl,treffer,skip:ueberspringen,spots,rect,pan:x=>{manual=Math.max(0,Math.min(W-vis,x-vis/2));cam=manual},schirm:(x,y)=>{const b=view.getBoundingClientRect();return[b.left+(x-cam)*scale,b.top+y*scale]}}}
 })();
