@@ -763,6 +763,7 @@ const ENGLISCH={
 "Weiterspielen": "Continue",
 "Neues Spiel": "New game",
 "Kapitel wählen": "Choose chapter",
+"Figuren bearbeiten": "Edit characters",
 "Lösung verraten": "Tell me the solution",
 "Selber knobeln": "I'll figure it out",
 "Zum Titelbild": "Back to title",
