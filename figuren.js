@@ -9,7 +9,7 @@
    `h` ist die Größe (1 = normal). Ohne `bild` erscheint der Dummy. */
 const FIGUREN = {
   lorenzo:   { name:'Lorenzo', farbe:'#ffd84a', haut:'#a9693f', haar:'#17110f', kopf:'lorenzo', vollbart:'#1b1412', lacht:1, auge:'#4a2a18', lippe:'#b5605a', oben:'#dfe8e2', unten:'#262a3a', schuh:'#e9e4d8', parka:'#1f2740', dick:1.2, h:1 },
-  chris:     { name:'Chris', farbe:'#7fe3ff', haut:'#efb48e', haar:'#3a241b', kopf:'chris', vollbart:'#6e4329', lacht:1, auge:'#4f86b0', lippe:'#c4705f', oben:'#25232e', unten:'#3f6390', schuh:'#f0ece0', dick:1.18, h:1.04 },
+  chris:     { name:'Chris', farbe:'#7fe3ff', haut:'#e9a983', haar:'#33221b', kopf:'chris', vollbart:'#5f3b27', lacht:1, brauen2:4, auge:'#5b86a8', lippe:'#c4705f', oben:'#1f1e26', unten:'#3f6390', schuh:'#d8d2c4', dick:1.18, muskel:1.24, bein:1.12, nacken:1, h:1.04 },
   stempel:   { name:'Frau Stempel', farbe:'#ffb0d0', haut:'#f0c2a4', haar:'#8d8f99', frisur:'dutt', oben:'#41608c', unten:'#2c3f5e', schuh:'#222222', uniform:1, alt:1, brille:1, krawatte:'#c8323c', h:.98 },
   schlaefer: { name:'Schlafender Passagier', farbe:'#d6c6ff', haut:'#eab892', haar:'#5b3a20', frisur:'glatze', alt:1, oben:'#7d6bb0', unten:'#4d4a5c', schuh:'#3a2a20', sitzt:1, schlaeft:1, dick:1.2, h:1 },
   griesgram: { name:'Kommissar Griesgram', farbe:'#ff8a5c', haut:'#dd9c84', haar:'#1d1d22', frisur:'platt', oben:'#3b4a36', unten:'#2b3329', schuh:'#15150f', bart:1, brauen:1, streng:1, uniform:1, dick:1.35, krawatte:'#8b1f1f', h:1.12 },
