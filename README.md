@@ -26,6 +26,9 @@ Reihenfolge der Storys im Spiel: Rugbytraining (26 bis 33), Zusammenleben (8 bis
 - `figuren.js`: Figuren und Gegenstände (eigene Bilder über `bild`)
 - `zeichnung.js`: Zeichnung der Köpfe und Körper
 - `kulissen.js`: Schauplätze
+- `figurenstudio.js`: Editor „Figuren bearbeiten“ (Titelbild und Menü), dazu `bewege(id,name)` und `ruhig(id)` für Szenen. Die Datei ist in beiden Spielen gleich.
+- `figuren-fest.js`: Figurenänderungen, die für alle Spieler gelten
+- `bewegung.js`: Bewegungen aus dem Figurenstudio (Winken, Tanzen, Jubeln ...)
 - `engine.js`: Bedienung, Kamera, Speichern, Ton, Vollbild
 
 ## Lokal starten und testen

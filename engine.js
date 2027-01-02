@@ -240,7 +240,9 @@ function sfx(n){if(!ac||!laut||fast)return;const t=ac.currentTime+.01,q=(l,ty='s
  tasten:()=>q([[79,0,.08],[83,.13,.08],[76,.26,.08],[86,.39,.08]],'sine',.18),ring:()=>q([[88,0,.3],[84,.05,.3]],'sine',.15),kasse:()=>q([[88,0,.06],[93,.07,.06],[100,.14,.35]],'triangle',.18),zug:()=>q([[69,0,.7],[73,0,.7],[45,.5,1.6,57]],'sawtooth',.05),
  quietsch:()=>q([[86,0,.12,98],[98,.14,.14,84]],'sine',.22),gong:()=>q([[79,0,.6],[75,.25,.6],[72,.5,.9]],'sine',.25),schluck:()=>q([[50,0,.1,60],[52,.16,.1,62]],'sine',.3),treffer:()=>q([[72,0,.07],[79,.07,.07],[84,.14,.2]]),prost:()=>q([[96,0,.5],[103,.03,.6]],'triangle',.2),auto:()=>q([[33,0,1.6,45]],'sawtooth',.09)})[n]?.()}
 
+/* Nach einer Änderung im Figurenstudio */
+function neuFiguren(){if(!S)return;for(const a of Object.values(acts))a.el.querySelector('.dreh').innerHTML=bild(a.id);redraw()}
 function init(){$('#b-tipp').hidden=false;setzeSprache(sprache);farbenEintragen();layout();addEventListener('resize',layout);new ResizeObserver(layout).observe(document.documentElement);zeigTitel()}
-return{get S(){return S},get mus(){return mus},D,say,walk,face,put,remove,wait,choose,give,drop,go,card,redraw,sfx,has,kapitel,wackel,schwips,tanz,neu,singt,blick,musik,abspann,init,
+return{get S(){return S},get mus(){return mus},D,say,walk,face,put,remove,wait,choose,give,drop,go,card,redraw,sfx,has,kapitel,wackel,schwips,tanz,neu,singt,blick,musik,abspann,init,neuFiguren,wo:id=>acts[id],
  test:{busy:()=>busy,wahl:()=>wahl,treffer,skip:ueberspringen,spots,rect,pan:x=>{manual=Math.max(0,Math.min(W-vis,x-vis/2));cam=manual},schirm:(x,y)=>{const b=view.getBoundingClientRect();return[b.left+(x-cam)*scale,b.top+y*scale]}}}
 })();
